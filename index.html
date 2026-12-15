@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily OPS Brief v0.1</title>
+<style>
+:root{--navy:#2b4f81;--blue:#8fa8d8;--green:#b5d19a;--low:#aac4ff;--med:#ffd966;--high:#ff8a80;--mod:#f5ee3a}
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#dfe4ee;color:#111}
+header{background:#e0eaf6;padding:8px 14px;display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--navy)}
+header h1{margin:0;font-size:22px;color:var(--navy)}
+button{padding:6px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;max-width:1300px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #444}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #444;padding:2px 4px;vertical-align:middle}
+th{background:var(--navy);color:#fff;text-align:left;padding:4px 8px}
+td.l{width:24%;color:#456;font-size:14px;background:#f6f8fb}
+input,textarea,select{width:100%;border:0;background:transparent;font:inherit;padding:5px;outline:none}
+input:focus,textarea:focus,select:focus{background:#fffbe0}
+textarea{resize:vertical;min-height:38px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.big{font-size:22px;text-align:center}
+.dgw{display:flex;align-items:center}.dgw.on{background:#ffb3a7}
+.dgt{flex:none;margin:0 4px;cursor:pointer}.dgt input{display:none}
+.dgt span{display:inline-block;padding:8px 10px;border:1px solid #999;border-radius:6px;font-weight:700;color:#999;background:#fff;font-size:14px;user-select:none}
+.dgt input:checked+span{background:#c62828;color:#fff;border-color:#c62828}
+.tb{padding:2px}.tbr{display:flex;gap:3px;align-items:center;margin-bottom:2px;border-radius:4px;padding:1px}
+.tbr select{width:78px;flex:none;font-weight:700}.tbr input{flex:1;min-width:0;border-bottom:1px solid #bbb}
+.tbr button,.tba{padding:2px 8px;font-size:14px;flex:none}.tba{font-size:12px;color:#456}
+.sv-nil{background:transparent}.sv-LGT{background:#f5ee3a}.sv-MOD{background:#ffa726}.sv-SVR{background:#ff5252;color:#fff}
+.sv-SVR input,.sv-SVR select{color:#fff}.sv-SVR input::placeholder{color:#fdd}input.big::placeholder{color:#b8b8b8;opacity:1}
+select.rk{width:100%;font-weight:700;font-size:18px;text-align:center;text-align-last:center;padding:6px;border-radius:4px}
+.rv-nil{background:transparent}.rv-LOW{background:#8bd17c}.rv-MED{background:#ffa726}.rv-HIGH{background:#ff5252;color:#fff}
+.rkp{display:flex;gap:6px}.rkp>div{flex:1;min-width:0}.rkp small{display:block;font-size:11px;color:#567;text-align:center}
+.calc label{display:flex;align-items:center;gap:4px;font-weight:600}.calc select{width:64px;border:1px solid #888;background:#fff;font-size:18px;padding:6px}
+#lmcbox.over{background:#ff5252;color:#fff;border-color:#b71c1c}#lmcbox .t{font-size:18px}#lmcw{font-size:18px}
+.fu{display:flex;gap:8px;align-items:flex-end;margin-top:6px}.fu label{flex:1;font-size:12px;color:#567}
+.fu input{border:1px solid #888;background:#fff;font-size:18px;margin-top:2px}
+.fr{flex:1;text-align:center}.fr small{display:block;font-size:12px;color:#567}.fr b{font-size:24px}
+.fft{margin-top:8px}.fft th{background:#e0eaf6;color:#14195e;text-align:center;font-size:12px}.fft td{text-align:center;font-size:20px;font-weight:700;padding:6px 2px}
+.st{border:2px solid #888;border-radius:10px;padding:0 0 6px;overflow:hidden}.st.act{border-color:#e65100}
+.sth{background:#ddd;font-weight:700;padding:3px 10px;letter-spacing:1px;display:flex;align-items:center;justify-content:space-between;gap:8px}.sth .tt{cursor:pointer;flex:1;padding:6px 0;user-select:none}.sth button{font-size:13px;padding:6px 12px;border:1px solid #888;border-radius:6px;background:#fff;font-weight:700}#stbox.col #stbody,#ffbox.col #ffbody,#dpbox.col #dpbody,#btbox.col #btbody{display:none}.bt{border:2px solid #111}.bt td{border:1px solid #666;padding:6px 8px}.bt .bl{width:34%;font-size:16px;background:#fff;color:#111}.bt .bc{width:20%;text-align:center;font-style:italic;font-size:14px}.bt .bh{text-align:center;font-size:15px;background:#fff;color:#111}.bt .bh.nl{text-align:left}.bt .bn{font-size:15px;background:#fff;color:#111}.bt tr.sh{cursor:pointer;user-select:none}.bt tr.sh .bl{font-weight:700}.bt tbody{border-top:3px solid #111}.bt tbody.c tr:not(.sh){display:none}.bt small{font-size:12px}
+.gbody{display:block}.ref.col .gbody{display:none}.gbl{border-color:#1e5bd8}.gbl .gat{background:#dfe8ff;color:#12399a}.gbl .gar tr.gf td{background:#dfe8ff}.gbl .gtb .tba.on{background:#dfe8ff}.gbg{border-color:#2e8b3a}.gbg .gat{background:#dff3d6;color:#1c5a24}.gbg .gar tr.gf td{background:#dff3d6}.gbg .gtb .tba.on{background:#dff3d6}
+#lrmsg,#lrcmsg{color:#e67e00}
+#lxmsg,#lxcmsg{color:#e67e00}#lxbox .gtt th,#lxbox .gtt td[rowspan]{background:#dfe8ff;color:#12399a}#lxbox .gtt,#lxbox .gtt th,#lxbox .gtt td{border-color:#1e5bd8}
+#lrbox .gtt th,#lrbox .gtt td[rowspan]{background:#dff3d6;color:#1c5a24}#lrbox .gtt,#lrbox .gtt th,#lrbox .gtt td{border-color:#2e8b3a}.gar tr.mvok td{background:#b5e6a0;color:#111}.gar tr.mvmg td{background:#ffa726;color:#111}.gar tr.mvno td{background:#d32f2f;color:#fff}.gmsg{color:#c00;font-weight:700;font-size:14px;margin:4px 0}.gag{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0;font-size:12px;color:#567}.gag input,.gag select,.gac select{border:1px solid #888;background:#fff;border-radius:6px;font-size:20px;padding:6px;margin-top:2px;width:100%;font-weight:700}.gac{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;margin:6px 0}.gac label{display:flex;align-items:center;gap:6px}.gac input[type=checkbox]{width:24px;height:24px}.gac select{width:auto;font-size:15px}.gar{margin:6px 0}.gar td{font-size:15px;padding:5px 8px}.gar td+td{text-align:right;font-weight:700;font-size:18px;width:28%}.gar tr.gf td{font-size:20px;font-weight:700}.gar tr.gf.neg td+td{color:#c00}#gamsg{color:#c00;font-weight:700;font-size:14px;margin:4px 0}.gtb{margin:6px 0}.gtb .tba.on{background:#dfe8ff}.gtt{border:1px solid #444;font-size:12px;margin:6px 0;width:100%}.gtt td,.gtt th{border:1px solid #bbb;padding:3px 4px;text-align:center}.gtt th{background:#eee}.gtt td.hit{background:#ffe08a;font-weight:700}.gtt td:first-child{font-weight:700;background:#f6f8fb}.gtc{overflow-x:auto}
+#imbox.col #imbody{display:none}.ptr{display:flex;gap:6px;align-items:center;margin:4px 0}.ptr .pn{flex:1;text-align:left;font-size:17px;font-weight:700;padding:10px;border:1px solid #888;border-radius:8px;background:#fff}.ptr .pn.open{background:#dfe8ff}.ptr button.s{font-size:16px;border:1px solid #888;border-radius:8px;background:#fff;width:42px;height:42px}.pti{width:100%;border:1px solid #888;border-radius:6px;display:block;margin:4px 0 8px}#imgs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.imw{position:relative}.imw img{max-width:100%;width:300px;border:1px solid #888;border-radius:6px;display:block}.imw button{position:absolute;top:4px;right:4px;font-size:16px;border:1px solid #888;border-radius:50%;background:#fff;width:32px;height:32px}#imlb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;display:none;align-items:center;justify-content:center;overflow:auto}#imlb img{max-width:100%;max-height:100%}.st.act .sth{background:#ffa726}
+.stp1{padding:4px 6px;font-size:11px;color:#567;display:flex;gap:6px;align-items:flex-start}.stp1 label{flex:1;min-width:0}#st_nnc::placeholder{color:#aaa;opacity:1}.stcat2{width:92px;flex:none;border:1px solid #bbb;background:#fff;border-radius:6px;font-size:15px;font-weight:700;padding:5px 2px}.str textarea.fltx{flex:1;min-width:0;border:1px solid #bbb;background:#fff;font-size:15px;font-weight:700;min-height:0;overflow:hidden;resize:none;padding:5px}
+.stcat{width:92px;flex:none;margin-top:13px;border:1px solid #bbb;background:#fff;border-radius:6px;font-size:15px;font-weight:700;padding:5px 2px}.stp textarea,.stp1 textarea{border:1px solid #bbb;background:#fff;font-size:15px;font-weight:700;min-height:0;overflow:hidden;resize:none;width:100%;display:block;margin-top:1px}
+.ssh{font-size:12px;font-weight:700;letter-spacing:1px;padding:2px 10px;margin-top:4px;background:#e8e8e8;color:#333}
+.ssh.cap.on{background:#ffa726}.ssh.qrh.on{background:#aac4ff}.ssh.mel.on{background:#ff5252;color:#fff}
+.stp{display:grid;grid-template-columns:70px 1fr;gap:4px;padding:4px 6px;font-size:11px;color:#567;align-items:end}.stp b{font-size:12px;color:#333;padding-bottom:8px}
+.stp input{border:1px solid #bbb;background:#fff;font-size:15px;margin-top:1px}
+.str{display:flex;gap:3px;align-items:center;padding:1px 6px}.str select{width:70px;flex:none;font-weight:700;font-size:14px;border:1px solid #888}
+.str input{flex:1;min-width:0;border-bottom:1px solid #bbb}.str button{padding:2px 8px}.st .tba{margin:2px 6px}
+.k-A{background:#ff5252;color:#fff}.k-B{background:#ffa726}.k-C{background:#f5ee3a}.k-D{background:#aac4ff}.k-N{background:#fff}
+@media(max-width:700px){.stp{grid-template-columns:70px 1fr}}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split>div{border-right:1px solid #444}.split>div:last-child{border:0}
+.risk{display:flex}.risk select{width:90px;font-weight:600}.risk input{flex:1}
+.low{background:var(--low)}.med{background:var(--med)}.high{background:var(--high)}
+.mod{background:var(--mod)}.flag{background:#ffe0b2}
+.crewsel{border:1px solid #888;background:#fff;border-radius:6px;font-size:15px;padding:4px;margin-top:4px;width:100%}
+[data-k=tot_o],[data-k=tot_i]{color:#d00;font-weight:700}
+.dpc{padding:2px}.dps{display:block;border:1px solid #bbb;background:#fff;font-size:18px;font-weight:700;padding:5px;margin:2px 0;width:100%;border-radius:4px}.dps.dq{font-size:16px}
+.dpc.dpOK,.dpc.dpOK .dps{background:#b5e6a0!important}.dpc.dpMonitor,.dpc.dpMonitor .dps{background:#ffc266!important}
+.aer{display:flex;align-items:center;gap:4px;font-size:16px;font-weight:700;color:#456}.aer input.big{font-size:20px;padding:5px 2px;min-width:0;flex:1;border:1px solid #bbb;background:#fff;border-radius:4px}
+.nil{color:#999}
+.nbox{border:1px solid #444}.nbox h3{margin:0;display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-weight:400;font-size:15px}
+.nbox.n h3{background:var(--blue)}.nbox.s h3{background:var(--green)}
+.nbox h3 input{width:80px;font-weight:800;font-size:20px;text-align:right;text-transform:uppercase;font-family:ui-monospace,monospace}
+.icao{display:inline-block;width:80px;padding:5px;text-align:right;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:20px;line-height:normal}
+.grid4{display:grid;grid-template-columns:1fr 1fr}
+.ref{border:3px solid #14195e;border-radius:18px;padding:10px 14px;margin-top:10px;background:#fff;font-size:14px}
+.ref u{font-weight:600}.refgrid{display:grid;grid-template-columns:1fr;gap:10px}
+.ref ul{list-style:none;margin:0;padding:0;line-height:1.5}
+.calc{padding:6px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.calc input{width:60px;border:1px solid #888}.calc b{font-size:20px}
+#pal{display:flex;gap:6px;align-items:center;margin-left:auto}#pal+button{margin-left:0}header button:last-child{margin-left:0}
+.sw{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid #666;vertical-align:middle;margin:0 2px;cursor:pointer}
+.sw.sel{outline:3px solid #14195e}body.paint [data-k]:not([type=checkbox]){cursor:crosshair}
+@media print{header button,.noprint{display:none}body{background:#fff}}
+</style></head><body>
+<header><h1>Daily OPS Brief v0.1</h1><span style="font-size:11px;color:#789">build 15-Dec-2026 b</span><span id="sav" style="font-size:12px;color:#567"></span>
+<span id="pal" class="noprint"><button id="brush" onclick="toggleBrush()">🎨 Colour</button>
+<span id="sw" style="display:none"></span></span><button onclick="clearAll()">Clear for new day</button><button onclick="print()">Print</button></header>
+<main>
+<section>
+ <div class="card"><table>
+  <tr><th></th><th style="text-align:center">Outbound</th><th style="text-align:center">Inbound</th></tr>
+  <tr><td class="l">PAX</td><td><input data-k="pax_o" class="big" placeholder="-/-"></td><td><input data-k="pax_i" class="big" placeholder="-/-"></td></tr>
+  <tr><td class="l">TOTAL<select data-k="crew" id="crew" class="crewsel"><option value="">Crew</option><option>2+4</option><option>3+4</option><option>2+5</option><option>2+0</option></select></td><td><div class="dgw"><input data-k="tot_o" class="big" placeholder="-"><label class="dgt"><input type="checkbox" data-k="dg_o"><span>DG</span></label></div></td><td><div class="dgw"><input data-k="tot_i" class="big" placeholder="-"><label class="dgt"><input type="checkbox" data-k="dg_i"><span>DG</span></label></div></td></tr>
+ </table></div>
+ <div class="card" style="margin-top:12px"><table>
+  <tr><th colspan="3">Joint Briefing</th></tr>
+  <tr><td class="l">Flt Time</td><td><input data-k="ft_o" class="big" placeholder="-"></td><td><input data-k="ft_i" class="big" placeholder="-"></td></tr>
+  <tr><td class="l">Planned PAX and Cargo</td><td><input data-k="pc_o" class="big" placeholder="-/-"></td><td><input data-k="pc_i" class="big" placeholder="-/-"></td></tr>
+  <tr><td class="l">Wx (Enr / Dest)</td><td><input data-k="wx_o" placeholder="nil/nil"></td><td><input data-k="wx_i" placeholder="nil/nil"></td></tr>
+  <tr><td class="l">Turb (Time)</td><td><div class="tb" data-tb="o"></div></td><td><div class="tb" data-tb="i"></div></td></tr>
+  <tr><td class="l">Divert / G/A risk</td><td><div class="rkp"><div><small>Divert</small><select data-k="rk_o" class="rk rv-nil"><option>nil</option><option>LOW</option><option>MED</option><option>HIGH</option></select></div><div><small>G/A</small><select data-k="rk2_o" class="rk rv-nil"><option>nil</option><option>LOW</option><option>MED</option><option>HIGH</option></select></div></div></td><td><div class="rkp"><div><small>Divert</small><select data-k="rk_i" class="rk rv-nil"><option>nil</option><option>LOW</option><option>MED</option><option>HIGH</option></select></div><div><small>G/A</small><select data-k="rk2_i" class="rk rv-nil"><option>nil</option><option>LOW</option><option>MED</option><option>HIGH</option></select></div></div></td></tr>
+  <tr><td class="l">P1 / P2</td><td colspan="2"><input data-k="p12"></td></tr>
+  <tr><td class="l">DG / Batteries</td><td colspan="2"><textarea data-k="dg" class="fl" placeholder="nil"></textarea></td></tr>
+  <tr><td class="l">Threats</td><td colspan="2"><textarea data-k="thr" class="fl" placeholder="nil"></textarea></td></tr>
+  <tr><td class="l">Other</td><td colspan="2"><textarea data-k="oth" class="fl" placeholder="nil"></textarea></td></tr>
+ </table></div>
+ <div class="card calc" id="lmcbox" style="margin-top:12px"><b class="t">LMC</b><label>M <select data-k="lm_m" data-w="83"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>F <select data-k="lm_f" data-w="69"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>C <select data-k="lm_c" data-w="35"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>B <select data-k="lm_b" data-w="18"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>= <b id="lmc">0</b> kg <b id="lmcw" style="display:none">⚠ Maximum LMC exceeded</b></div>
+ <div class="ref" style="margin-top:10px;font-size:13px"><u>CSSF OK (within lines) – OMB-1</u> 2.3.3.2.1<br>OAT ≥4°C | No icing conditions<br>Fuel temp ≥-16°C | Controls no ice / snow<br><br><u>Flaps 1 T/O</u><br>No WS Gusts / No XW &gt;15kt / No rough surface / <u>No Deice</u><br><u>No ZFT / TLC</u></div>
+ <div class="ref" style="font-size:14px;line-height:1.6">G-TUKS → <b>G-TUKF</b><br>G-TUKV / W / X → <b>G-TUKO</b></div>
+ <div class="ref" id="dpbox" style="margin-top:12px;padding:6px 8px"><b class="dpt" onclick="dpCol()" style="cursor:pointer;display:block;padding:4px 0;user-select:none"><span id="dpstar">▾</span> Dispatch Performance / AE CLB Gradient</b><div id="dpbody"><table>
+  <tr><th></th><th style="text-align:center">Outbound</th><th style="text-align:center">Inbound</th></tr>
+  <tr><td class="l">Dispatch Performance</td><td class="dpc"><select data-k="dp_o" class="dps"><option value="">-</option><option>Not Required</option><option>MACG</option><option>Field</option><option>Contaminated</option></select><select data-k="dq_o" class="dps dq"><option value=""></option><option>OK</option><option>Monitor</option></select></td><td class="dpc"><select data-k="dp_i" class="dps"><option value="">-</option><option>Not Required</option><option>MACG</option><option>Field</option><option>Contaminated</option></select><select data-k="dq_i" class="dps dq"><option value=""></option><option>OK</option><option>Monitor</option></select></td></tr>
+  <tr><td class="l">AE CLB Gradient</td><td><div class="aer"><input data-k="aep_o" class="big" inputmode="decimal" placeholder="-"><span>%</span><span>to</span><input data-k="aef_o" class="big" inputmode="numeric" placeholder="-"><span>ft</span></div><div id="aex_o"></div><button class="tba" onclick="aeAdd('o')">+ line</button></td><td><div class="aer"><input data-k="aep_i" class="big" inputmode="decimal" placeholder="-"><span>%</span><span>to</span><input data-k="aef_i" class="big" inputmode="numeric" placeholder="-"><span>ft</span></div><div id="aex_i"></div><button class="tba" onclick="aeAdd('i')">+ line</button></td></tr>
+ </table></div></div>
+ <div class="ref" id="imbox" style="margin-top:12px;padding:6px 8px"><b class="imt" onclick="imCol()" style="cursor:pointer;display:block;padding:4px 0;user-select:none"><span id="imstar">▾</span> Screenshots</b><div id="imbody"><div id="imgs"></div><button class="tba" onclick="document.getElementById('imfile').click()">+ Add screenshot</button><button class="tba" onclick="imPaste()">📋 Paste</button><input type="file" id="imfile" accept="image/*" multiple style="display:none"><div id="impz" contenteditable="true" style="margin-top:6px;border:2px dashed #99a;border-radius:8px;padding:10px;color:#789;font-size:14px;min-height:20px;-webkit-user-select:text">Fallback: tap and hold here, then choose Paste</div></div></div>
+ <div class="ref col" id="btbox" style="margin-top:12px;padding:6px 8px"><b class="btt" onclick="btCol()" style="cursor:pointer;display:block;padding:4px 0;user-select:none"><span id="btstar">▸</span> Battery Type</b><div id="btbody"><table class="bt">
+ <tbody id="bt1"><tr class="sh" onclick="btSec('bt1')"><td class="bl"><span class="bs">▾</span> Lithium (WCLB)</td><td class="bh">CABIN</td><td class="bh">HOLD</td><td class="bh nl">Notes</td></tr>
+ <tr><td class="bl">Attached to EMA</td><td class="bc" style="background:#d93a24"></td><td class="bc" style="background:#a6f26b"></td><td class="bn">1 x 300Wh or 2 x 160Wh</td></tr>
+ <tr><td class="bl">Removed from EMA</td><td class="bc" style="background:#a6f26b"><i>Preferred</i></td><td class="bc" style="background:#d93a24"></td><td class="bn">1 x 300Wh or 2 x 160Wh</td></tr>
+ <tr><td class="bl">Spare</td><td class="bc" style="background:#a6f26b"></td><td class="bc" style="background:#d93a24"></td><td class="bn">1 x 300Wh or 2 x 160Wh</td></tr>
+ <tr><td class="bl">Wh = VxAh<br><small>Li Metal, Li polymer, Li Alloy</small></td><td class="bc"></td><td class="bc"></td><td class="bn"></td></tr></tbody>
+ <tbody id="bt2"><tr class="sh" onclick="btSec('bt2')"><td class="bl"><span class="bs">▾</span> Non-Spill (WCBD)</td><td class="bh">CABIN</td><td class="bh">HOLD</td><td class="bn"></td></tr>
+ <tr><td class="bl">Attached to EMA</td><td class="bc" style="background:#d93a24"></td><td class="bc" style="background:#a6f26b"></td><td class="bn"></td></tr>
+ <tr><td class="bl">Removed from EMA</td><td class="bc" style="background:#d93a24"></td><td class="bc" style="background:#a6f26b"></td><td class="bn"></td></tr>
+ <tr><td class="bl"><small>AGM, Dry Cell, Gel Cell, SLA, Nickel</small></td><td class="bc"></td><td class="bc"></td><td class="bn"></td></tr></tbody>
+ </table></div></div>
+</section>
+<section>
+ <div class="grid4">
+  <div class="nbox n"><h3>NOTAM Dep <input data-k="i_dep" value="" placeholder="ICAO"></h3><textarea class="fl" data-k="n_dep" placeholder="nil"></textarea></div>
+  <div class="nbox n"><h3>NOTAM Altn <input data-k="i_alt" placeholder="ICAO"></h3><textarea class="fl" data-k="n_alt" placeholder="nil"></textarea></div>
+  <div class="nbox s"><h3>Notes Dep <span class="icao" data-m="i_dep"></span></h3><textarea class="fl" data-k="c_dep" placeholder="nil"></textarea></div>
+  <div class="nbox s"><h3>Notes Altn <span class="icao" data-m="i_alt"></span></h3><textarea class="fl" data-k="c_alt" placeholder="nil"></textarea></div>
+  <div class="nbox n"><h3>NOTAM Dest <input data-k="i_dst" placeholder="ICAO"></h3><textarea class="fl" data-k="n_dst" placeholder="nil"></textarea></div>
+  <div class="nbox n"><h3>NOTAM Dest Altn <input data-k="i_da" placeholder="ICAO"></h3><textarea class="fl" data-k="n_da" placeholder="nil"></textarea></div>
+  <div class="nbox s"><h3>Notes Dest <span class="icao" data-m="i_dst"></span></h3><textarea class="fl" data-k="c_dst" placeholder="nil"></textarea></div>
+  <div class="nbox s"><h3>Notes Dest Altn <span class="icao" data-m="i_da"></span></h3><textarea class="fl" data-k="c_da" placeholder="nil"></textarea></div>
+ </div>
+ <div class="refgrid">
+  <div>
+   <div class="ref" id="fuelbox"><b>Fuel Uplift (L)</b><div class="fu"><label>Arrival fuel<input data-k="fuel_arr" type="number" inputmode="numeric"></label><label>Departure fuel<input data-k="fuel_dep" type="number" inputmode="numeric"></label><div class="fr"><small>Uplift</small><b id="fuelres">–</b></div></div></div><div class="ref" id="ffbox"><b class="fft2" onclick="ffCol()" style="cursor:pointer;display:block;padding:4px 0;user-select:none"><span id="ffstar">▾</span> Fuel flow</b><div id="ffbody"><div class="fu"><label>Flow (kg/hr)<input data-k="ff_hr" type="number" inputmode="numeric"></label><label style="flex:none">Engines<select data-k="ff_eng" style="border:1px solid #888;background:#fff;font-size:18px;padding:6px;margin-top:2px"><option>1</option><option>2</option></select></label><div class="fr"><small>kg/min</small><b id="ffmin">–</b></div></div><table class="fft"><tr><th>10 min</th><th>15 min</th><th>20 min</th><th>30 min</th><th>45 min</th></tr><tr><td data-ff="10">–</td><td data-ff="15">–</td><td data-ff="20">–</td><td data-ff="30">–</td><td data-ff="45">–</td></tr></table></div></div>
+   <div class="card st" id="stbox" style="margin-top:10px"><div class="sth"><span class="tt" onclick="stCol()"><span id="star">▾</span> A/C Status<span id="stsum"></span></span><button onclick="stReset()">Reset</button></div><div id="stbody">
+ <div class="stp1"><select data-k="st_cat" id="st_cat" class="stcat"><option value="">-</option><option>APU</option><option>BLEED</option><option>DOOR</option><option>ELEC</option><option>F/CTL</option><option>FUEL</option><option>GEAR</option><option>HYD</option><option>MISC</option></select><label>FAULT<textarea data-k="st_nnc" id="st_nnc" rows="1" placeholder="NORMAL"></textarea></label></div>
+ <div id="l_flt"></div><div style="padding:0 6px 4px"><button class="tba" onclick="addL('flt')">+ fault line</button></div>
+ <div class="ssh cap">CAPABILITY CHANGE (WRAF)</div>
+ <div class="stp"><b>ENROUTE</b><textarea class="gt" rows="1" data-k="st_en" placeholder="Enroute limitations"></textarea></div>
+ <div class="stp"><b>APPROACH</b><textarea class="gt" rows="1" data-k="st_ap" placeholder="Approach limitations"></textarea></div>
+ <div class="stp"><b>LANDING</b><textarea class="gt" rows="1" data-k="st_la" placeholder="Landing limitations"></textarea></div>
+ <div class="stp"><b>TAKEOFF</b><textarea class="gt" rows="1" data-k="st_to" placeholder="Takeoff limitations"></textarea></div>
+ <div class="ssh qrh">QRH NOTES</div><div id="l_qrh"></div><button class="tba" onclick="addL('qrh')">+ line</button>
+ <div class="ssh mel">MEL – AFFECTS SUBSEQUENT DISPATCH</div><div id="l_mel"></div><button class="tba" onclick="addL('mel')">+ item</button></div>
+</div>
+ <div class="ref col" id="mvbox" style="margin-top:12px;padding:6px 8px"><b class="gat" onclick="gaCol('mv')" style="cursor:pointer;display:block;padding:4px 6px;border-radius:8px;user-select:none;background:#eceff4"><span id="mvstar">▸</span> MDH – Required Visibility</b><div id="mvbody" class="gbody">
+ <div class="gag"><label>MDH (ft)<input data-k="mv_mdh" inputmode="numeric"></label><label>Actual / forecast VIS (m) <small>(optional)</small><input data-k="mv_vis" inputmode="numeric"></label></div>
+ <table class="gar"><tr><td>Table row used (MDH ft)</td><td id="mv1">–</td></tr><tr class="gf"><td>Required VIS (m)</td><td id="mv2">–</td></tr><tr><td>Check against VIS entered</td><td id="mv3">–</td></tr></table>
+ <div id="mvmsg" class="gmsg"></div><small style="color:#789">MDH is rounded up to the next 100 ft row. Check against the source table.</small>
+ <div class="gtb"><button class="tba" onclick="mvT()">Show table</button></div><div id="mvtab"></div>
+ </div></div>
+ <div class="ref col gbg" id="gnbox" style="margin-top:12px;padding:6px 8px"><b class="gat" onclick="gaCol('gn')" style="cursor:pointer;display:block;padding:4px 6px;border-radius:8px;user-select:none"><span id="gnstar">▸</span> NG ENGINE INOP – Go-Around Climb Gradient <small style="font-weight:400;color:#567">Flaps 15</small></b><div id="gnbody" class="gbody">
+ <div class="gag"><label>OAT (°C)<input data-k="gn_oat" inputmode="decimal"></label><label>Pressure alt (ft)<input data-k="gn_pa" inputmode="numeric"></label><label>Weight (1000 kg)<input data-k="gn_wt" inputmode="decimal"></label><label>Speed<select data-k="gn_spd"><option value="">-</option><option>VREF40</option><option>VREF40+5</option><option>VREF40+10</option><option>VREF40+15</option><option>VREF40+20</option><option>VREF40+25</option><option>VREF40+30</option></select></label></div>
+ <div class="gac"><label><input type="checkbox" data-k="gn_pk" data-v="0.2"> Packs off (+0.2)</label><label>Anti-ice <select data-k="gn_ai"><option value="0">Off</option><option value="-0.1">Engine on (−0.1)</option><option value="-0.3">Engine + wing on (−0.3)</option></select></label><label><input type="checkbox" data-k="gn_ic" data-v="-1.0"> In flight icing, landing temp below 10°C (−1.0)</label></div>
+ <table class="gar"><tr><td>Reference gradient (Table 1)</td><td id="gn1">–</td></tr><tr><td>Weight adjustment (Table 2)</td><td id="gn2">–</td></tr><tr><td>Weight-adjusted gradient</td><td id="gn3">–</td></tr><tr><td>Speed adjustment (Table 3)</td><td id="gn4">–</td></tr><tr><td>Bleed / anti-ice / icing</td><td id="gn5">–</td></tr><tr class="gf"><td>Go-around gradient</td><td id="gn6">–</td></tr></table>
+ <div id="gnmsg" class="gmsg"></div><small style="color:#789">Values are interpolated between table points and are not extrapolated. Check against the source tables.</small>
+ <div class="gtb"><button class="tba" onclick="gaT('gn','t1')">Table 1</button><button class="tba" onclick="gaT('gn','t2')">Table 2</button><button class="tba" onclick="gaT('gn','t3')">Table 3</button></div><div id="gntab"></div>
+ </div></div>
+ <div class="ref col gbg" id="lrbox" style="margin-top:12px;padding:6px 8px"><b class="gat" onclick="gaCol('lr')" style="cursor:pointer;display:block;padding:4px 6px;border-radius:8px;user-select:none"><span id="lrstar">▸</span> NG Long Range Cruise Control</b><div id="lrbody" class="gbody">
+ <div class="gag"><label>Weight (1000 kg)<input data-k="lr_wt" inputmode="decimal"></label><label>ISA dev (°C)<input data-k="lr_isa" inputmode="decimal"></label><label>Anti-ice<select data-k="lr_ai"><option value="0">Off</option><option value="1200">Engine on (−1200 ft)</option><option value="5500">Engine + wing on (−5500 ft)</option></select></label><label>Pressure alt (ft)<input data-k="lr_pa" inputmode="numeric"></label></div>
+ <table class="gar"><tr class="gf"><td>Max altitude capability (ft)</td><td id="lrc">–</td></tr><tr><td>%N1</td><td id="lr1">–</td></tr><tr><td>MACH</td><td id="lr2">–</td></tr><tr><td>KIAS</td><td id="lr3">–</td></tr><tr><td>FF / ENG (kg/hr)</td><td id="lr4">–</td></tr></table>
+ <div id="lrcmsg" class="gmsg"></div><div id="lrmsg" class="gmsg"></div><small style="color:#789">MAX continuous thrust capability (100 ft/min residual climb) fills Pressure alt, rounded down to 1000 ft and capped at 31000; Pressure alt can still be overtyped. Interpolated, not extrapolated. Check against the source tables.</small>
+ <div class="gtb"><button class="tba" onclick="lrT()">Cruise table</button><button class="tba" onclick="lcT()">Altitude capability table</button></div><div id="lctab"></div><div id="lrtab"></div>
+ </div></div>
+ <div class="ref col gbl" id="gabox" style="margin-top:12px;padding:6px 8px"><b class="gat" onclick="gaCol('ga')" style="cursor:pointer;display:block;padding:4px 6px;border-radius:8px;user-select:none"><span id="gastar">▸</span> MAX ENGINE INOP – Go-Around Climb Gradient <small style="font-weight:400;color:#567">Flaps 15, Gear Up</small></b><div id="gabody" class="gbody">
+ <div class="gag"><label>OAT (°C)<input data-k="ga_oat" inputmode="decimal"></label><label>Pressure alt (ft)<input data-k="ga_pa" inputmode="numeric"></label><label>Weight (1000 kg)<input data-k="ga_wt" inputmode="decimal"></label><label>Speed<select data-k="ga_spd"><option value="">-</option><option>VREF40</option><option>VREF40+5</option><option>VREF40+10</option><option>VREF40+15</option><option>VREF40+20</option><option>VREF40+25</option><option>VREF40+30</option></select></label></div>
+ <div class="gac"><label><input type="checkbox" data-k="ga_pk" data-v="0.2"> Packs off (+0.2)</label><label>Anti-ice <select data-k="ga_ai"><option value="0">Off</option><option value="-0.3">Engine on (−0.3)</option><option value="-0.9">Engine + wing on (−0.9)</option></select></label><label><input type="checkbox" data-k="ga_ic" data-v="-1.2"> In flight icing, landing temp ≤10°C (−1.2)</label></div>
+ <table class="gar"><tr><td>Reference gradient (Table 1)</td><td id="ga1">–</td></tr><tr><td>Weight adjustment (Table 2)</td><td id="ga2">–</td></tr><tr><td>Weight-adjusted gradient</td><td id="ga3">–</td></tr><tr><td>Speed adjustment (Table 3)</td><td id="ga4">–</td></tr><tr><td>Bleed / anti-ice / icing</td><td id="ga5">–</td></tr><tr class="gf"><td>Go-around gradient</td><td id="ga6">–</td></tr></table>
+ <div id="gamsg" class="gmsg"></div><small style="color:#789">Values are interpolated between table points and are not extrapolated. Check against the source tables.</small>
+ <div class="gtb"><button class="tba" onclick="gaT('ga','t1')">Table 1</button><button class="tba" onclick="gaT('ga','t2')">Table 2</button><button class="tba" onclick="gaT('ga','t3')">Table 3</button></div><div id="gatab"></div>
+ </div></div>
+ <div class="ref col gbl" id="lxbox" style="margin-top:12px;padding:6px 8px"><b class="gat" onclick="gaCol('lx')" style="cursor:pointer;display:block;padding:4px 6px;border-radius:8px;user-select:none"><span id="lxstar">▸</span> MAX Long Range Cruise Control</b><div id="lxbody" class="gbody">
+ <div class="gag"><label>Weight (1000 kg)<input data-k="lx_wt" inputmode="decimal"></label><label>ISA dev (°C)<input data-k="lx_isa" inputmode="decimal"></label><label>Anti-ice<select data-k="lx_ai"><option value="0">Off</option><option value="1500">Engine on (−1500 ft)</option><option value="6500">Engine + wing on (−6500 ft)</option></select></label><label>Pressure alt (ft)<input data-k="lx_pa" inputmode="numeric"></label></div>
+ <table class="gar"><tr class="gf"><td>Max altitude capability (ft)</td><td id="lxc">–</td></tr><tr><td>%N1</td><td id="lx1">–</td></tr><tr><td>MACH</td><td id="lx2">–</td></tr><tr><td>KIAS</td><td id="lx3">–</td></tr><tr><td>FF / ENG (kg/hr)</td><td id="lx4">–</td></tr></table>
+ <div id="lxcmsg" class="gmsg"></div><div id="lxmsg" class="gmsg"></div><small style="color:#789">MAX continuous thrust capability (100 ft/min residual climb) fills Pressure alt, rounded down to 1000 ft and capped at 31000; Pressure alt can still be overtyped. Interpolated, not extrapolated. Check against the source tables.</small>
+ <div class="gtb"><button class="tba" onclick="lxT()">Cruise table</button><button class="tba" onclick="lqT()">Altitude capability table</button></div><div id="lqtab"></div><div id="lxtab"></div>
+ </div></div>
+  </div>
+ </div>
+</section></main>
+<div id="imlb" onclick="this.style.display='none'"><img alt=""></div>
+<script>
+const KEY='qrg_v1',S=JSON.parse(localStorage.getItem(KEY)||'{}');
+const els=[...document.querySelectorAll('[data-k]')];els.forEach(e=>e.setAttribute('autocomplete','off'));
+function style(){
+ document.querySelectorAll('.dgw').forEach(w=>w.classList.toggle('on',w.querySelector('[type=checkbox]').checked));
+ els.forEach(e=>{
+  if(e.classList.contains('rk'))e.className='rk rv-'+e.value;
+  if(e.classList.contains('hl'))e.classList.toggle('mod',e.value.trim()&&!/^nil$/i.test(e.value.trim()));
+  if(e.classList.contains('fl')){const v=e.value.trim();e.classList.toggle('flag',v&&!/^nil$/i.test(v));}
+ });
+ ['o','i'].forEach(d=>{const q=document.querySelector('[data-k=dq_'+d+']');if(q)q.closest('td').className='dpc'+(q.value?' dp'+q.value:'')});
+ document.querySelectorAll('.icao').forEach(s=>s.textContent=(S[s.dataset.m]||'').toUpperCase());
+ 
+}
+els.forEach(e=>{if(S[e.dataset.k]!==undefined){if(e.type==='checkbox')e.checked=S[e.dataset.k];else e.value=S[e.dataset.k];}
+ e.addEventListener('input',()=>{S[e.dataset.k]=e.type==='checkbox'?e.checked:e.value;localStorage.setItem(KEY,JSON.stringify(S));
+  document.getElementById('sav').textContent='saved '+new Date().toLocaleTimeString();style();});});
+const LMS=[...document.querySelectorAll('[data-w]')];
+function lmc(){const t=LMS.reduce((a,e)=>a+(+e.value||0)*(+e.dataset.w),0);
+ document.getElementById('lmc').textContent=t;const o=t>500;
+ document.getElementById('lmcbox').classList.toggle('over',o);document.getElementById('lmcw').style.display=o?'inline':'none'}
+LMS.forEach(e=>e.addEventListener('input',lmc));lmc();style();
+
+const COLS=[['none',''],['yellow','#f5ee3a'],['blue','#aac4ff'],['green','#b5e6a0'],['amber','#ffc266'],['red','#ff8a80']];
+let brush=false,cur=COLS[1][1];
+const sw=document.getElementById('sw');
+COLS.forEach(([n,c])=>{const d=document.createElement('span');d.className='sw'+(c===cur?' sel':'');d.title=n;
+ d.style.background=c||'repeating-linear-gradient(45deg,#fff,#fff 4px,#ddd 4px,#ddd 8px)';
+ d.onclick=()=>{cur=c;sw.querySelectorAll('.sw').forEach(x=>x.classList.remove('sel'));d.classList.add('sel')};sw.appendChild(d)});
+function toggleBrush(){brush=!brush;document.body.classList.toggle('paint',brush);sw.style.display=brush?'inline':'none';
+ document.getElementById('brush').style.background=brush?'#ffe9a8':'#fff'}
+function paint(e){e.style.background=S['bg_'+e.dataset.k]||''}
+els.forEach(e=>{if(e.type!=='checkbox')paint(e)});
+document.addEventListener('pointerdown',ev=>{if(!brush)return;const e=ev.target.closest('[data-k]');
+ if(!e||e.type==='checkbox')return;ev.preventDefault();ev.stopPropagation();
+ if(cur)S['bg_'+e.dataset.k]=cur;else delete S['bg_'+e.dataset.k];
+ localStorage.setItem(KEY,JSON.stringify(S));paint(e);},true);
+document.addEventListener('click',ev=>{if(brush&&ev.target.closest('[data-k]:not([type=checkbox])'))ev.preventDefault()},true);
+
+const SEV=['nil','LGT','MOD','SVR'];
+function getTb(s){return S['tbl_'+s]||[['nil','']]}
+function saveTb(s,a){S['tbl_'+s]=a;localStorage.setItem(KEY,JSON.stringify(S));document.getElementById('sav').textContent='saved '+new Date().toLocaleTimeString()}
+function renderTb(s){const box=document.querySelector('[data-tb='+s+']');box.innerHTML='';const a=getTb(s);
+ a.forEach((r,i)=>{const d=document.createElement('div');d.className='tbr sv-'+r[0];
+  const sel=document.createElement('select');SEV.forEach(v=>{const o=document.createElement('option');o.textContent=v;o.selected=v===r[0];sel.appendChild(o)});
+  const t=document.createElement('input');t.value=r[1];t.placeholder=r[0]==='nil'?'':'when / how long e.g. des 0300 / 15 min';
+  sel.onchange=()=>{a[i][0]=sel.value;saveTb(s,a);renderTb(s)};
+  t.oninput=()=>{a[i][1]=t.value;saveTb(s,a)};
+  d.append(sel,t);
+  if(a.length>1){const x=document.createElement('button');x.textContent='×';x.onclick=()=>{a.splice(i,1);saveTb(s,a);renderTb(s)};d.append(x)}
+  box.appendChild(d)});
+ const add=document.createElement('button');add.className='tba';add.textContent='+ period';
+ add.onclick=()=>{a.push(['MOD','']);saveTb(s,a);renderTb(s)};box.appendChild(add)}
+renderTb('o');renderTb('i');
+const FUEL_FACTOR=0.79;
+function fuel(){const a=document.querySelector('[data-k=fuel_arr]').value,d=document.querySelector('[data-k=fuel_dep]').value,r=document.getElementById('fuelres');
+ if(a===''||d===''){r.textContent='–';return}
+ const v=(+d-+a)/FUEL_FACTOR;r.textContent=v<=0?'0':Math.ceil(v/100)*100+' L'}
+document.querySelectorAll('[data-k=fuel_arr],[data-k=fuel_dep]').forEach(e=>e.addEventListener('input',fuel));fuel();
+function ff(){const v=parseFloat(document.querySelector('[data-k=ff_hr]').value)*(+document.querySelector('[data-k=ff_eng]').value||1);const ok=v>0;
+ document.getElementById('ffmin').textContent=ok?(v/60).toFixed(1):'–';
+ document.querySelectorAll('[data-ff]').forEach(c=>c.textContent=ok?Math.ceil(v*c.dataset.ff/60):'–')}
+document.querySelectorAll('[data-k=ff_hr],[data-k=ff_eng]').forEach(e=>e.addEventListener('input',ff));ff();
+function r5(s){s=s.trim();let m=s.match(/^(\d{1,2})\D+(\d{1,2})$/)||s.match(/^(\d{1,2})(\d{2})$/);if(!m)return s;
+ let hh=+m[1],mm=+m[2];if(mm>59)return s;let t=hh*60+Math.round(mm/5)*5;
+ return String(Math.floor(t/60)).padStart(2,'0')+String(t%60).padStart(2,'0')}
+document.querySelectorAll('[data-k=ft_o],[data-k=ft_i]').forEach(e=>{e.inputMode='numeric';e.addEventListener('change',()=>{
+ e.value=r5(e.value);S[e.dataset.k]=e.value;localStorage.setItem(KEY,JSON.stringify(S))})});
+const LCFG={flt:{cats:['','APU','BLEED','DOOR','ELEC','F/CTL','FUEL','GEAR','HYD','MISC'],ph:'Additional fault'},qrh:{tags:null,ph:'QRH note e.g. Use flaps 15 landing, VREF +10'},mel:{tags:['A','B','C','D','N'],ph:'MEL item / ref / limitation'}};
+function LL(k){return S['l_'+k]||[]}
+function LS(k,a){S['l_'+k]=a;localStorage.setItem(KEY,JSON.stringify(S));stAct()}
+function renderL(k){const box=document.getElementById('l_'+k);box.innerHTML='';const a=LL(k),c=LCFG[k];
+ a.forEach((r,i)=>{const d=document.createElement('div');d.className='str';
+  if(c.cats){const s=document.createElement('select');s.className='stcat2';c.cats.forEach(v=>{const o=document.createElement('option');o.textContent=v||'-';o.value=v;o.selected=v===r[0];s.appendChild(o)});s.onchange=()=>{a[i][0]=s.value;LS(k,a)};d.appendChild(s)}
+  if(c.tags){const s=document.createElement('select');s.className='k-'+r[0];c.tags.forEach(v=>{const o=document.createElement('option');o.textContent=v==='N'?'N/A':v;o.value=v;o.selected=v===r[0];s.appendChild(o)});
+   s.onchange=()=>{a[i][0]=s.value;LS(k,a);renderL(k)};d.appendChild(s)}
+  const t=document.createElement(c.cats?'textarea':'input');if(c.cats){t.rows=1;t.className='fltx'}t.value=r[1];t.placeholder=c.ph;t.oninput=()=>{a[i][1]=t.value;LS(k,a);grow()};
+  const x=document.createElement('button');x.textContent='×';x.onclick=()=>{a.splice(i,1);LS(k,a);renderL(k)};
+  d.append(t,x);box.appendChild(d)});stAct();grow()}
+function addL(k){const a=LL(k);a.push([k==='mel'?'C':'',''] );LS(k,a);renderL(k)}
+function stAct(){const f=ks=>ks.some(x=>(S[x]||'').trim());
+ const cap=f(['st_en','st_ap','st_la','st_to']);
+ const qrh=LL('qrh').some(r=>r[1].trim()),mel=LL('mel').some(r=>r[1].trim()&&(r[0]==='A'||r[0]==='B'));
+ const q=s=>document.querySelector(s);
+ q('.ssh.cap').classList.toggle('on',cap);q('.ssh.qrh').classList.toggle('on',qrh);q('.ssh.mel').classList.toggle('on',mel);
+ const ft=((S.st_nnc||'').trim())||'NORMAL';const ex=LL('flt'),exT=ex.map(r=>r[1].trim().split(/\n+/).map(s=>s.trim()).filter(Boolean).join(' / ')).filter(Boolean),exA=ex.some(r=>r[0]||r[1].trim());let ps=ft.split(/\n+/).map(s=>s.trim()).filter(Boolean);if(exT.length)ps=ps.filter(s=>!/^normal$/i.test(s));ps=ps.concat(exT);document.getElementById('stsum').textContent=ps.length?' - '+ps.join(' / '):'';const flt=(ft!==''&&!/^normal$/i.test(ft))||exA;
+ document.getElementById('stbox').classList.toggle('act',cap||mel||flt||document.getElementById('st_cat').value!=='')}
+function grow(){document.querySelectorAll('#stbox textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'})}
+document.querySelectorAll('#stbox textarea').forEach(t=>t.addEventListener('input',grow));grow();
+function ffCol(f){const b=document.getElementById('ffbox');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById('ffstar').textContent=c?'▸':'▾';S.ff_col=c;localStorage.setItem(KEY,JSON.stringify(S))}
+function dpCol(f){const b=document.getElementById('dpbox');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById('dpstar').textContent=c?'▸':'▾';S.dp_col=c;localStorage.setItem(KEY,JSON.stringify(S))}
+function aeSave(){localStorage.setItem(KEY,JSON.stringify(S))}
+function aeR(d){const box=document.getElementById('aex_'+d);box.innerHTML='';
+ (S['aex_'+d]||[]).forEach((r,i)=>{const w=document.createElement('div');w.className='aer';
+  const mk=(f,im)=>{const t=document.createElement('input');t.className='big';t.placeholder='-';t.inputMode=im;t.value=r[f]||'';t.dataset.k='aex'+r.id+f;paint(t);t.oninput=()=>{r[f]=t.value;aeSave()};return t};
+  const x=document.createElement('button');x.textContent='×';x.onclick=()=>{delete S['bg_aex'+r.id+'p'];delete S['bg_aex'+r.id+'f'];S['aex_'+d].splice(i,1);aeSave();aeR(d)};
+  const sp=t=>{const s=document.createElement('span');s.textContent=t;return s};
+  w.append(mk('p','decimal'),sp('%'),sp('to'),mk('f','numeric'),sp('ft'),x);box.appendChild(w)})}
+function aeAdd(d){(S['aex_'+d]=S['aex_'+d]||[]).push({id:Date.now(),p:'',f:''});aeSave();aeR(d)}
+const IMK={db:null};
+function imDB(){return IMK.db||(IMK.db=new Promise((res,rej)=>{const r=indexedDB.open('qrg_img',1);r.onupgradeneeded=()=>r.result.createObjectStore('i',{autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function imTx(m,fn){const db=await imDB();return new Promise((res,rej)=>{const t=db.transaction('i',m),s=t.objectStore('i'),q=fn(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}
+function imCol(f){const b=document.getElementById('imbox');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById('imstar').textContent=c?'▸':'▾';S.im_col=c;localStorage.setItem(KEY,JSON.stringify(S))}
+async function imShrink(f,m=1800){const bm=await createImageBitmap(f),sc=Math.min(1,m/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.9))}
+async function imAdd(files){for(const f of files){if(!f.type.startsWith('image/'))continue;try{await imTx('readwrite',s=>s.add(f.type==='image/gif'?f:null))}catch(e){}}}
+async function imAddFiles(files){for(const f of [...files]){if(!f.type.startsWith('image/'))continue;const b=await imShrink(f);await imTx('readwrite',s=>s.add(b))}imR()}
+async function imR(){const box=document.getElementById('imgs');box.innerHTML='';const db=await imDB();
+ const items=await new Promise(res=>{const o=[],r=db.transaction('i').objectStore('i').openCursor();r.onsuccess=()=>{const c=r.result;if(c){o.push([c.key,c.value]);c.continue()}else res(o)}});
+ items.forEach(([k,b])=>{const w=document.createElement('div');w.className='imw';const i=document.createElement('img'),u=URL.createObjectURL(b);i.src=u;i.onclick=()=>{const l=document.getElementById('imlb');l.firstChild.src=u;l.style.display='flex'};
+  const x=document.createElement('button');x.textContent='×';x.onclick=async()=>{if(confirm('Remove this screenshot?')){await imTx('readwrite',s=>s.delete(k));imR()}};w.append(i,x);box.appendChild(w)})}
+async function imClear(){await imTx('readwrite',s=>s.clear());imR()}
+document.getElementById('imfile').addEventListener('change',e=>{imAddFiles(e.target.files);e.target.value=''});
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.items||[])].filter(i=>i.type.startsWith('image/')).map(i=>i.getAsFile());if(f.length){e.preventDefault();imAddFiles(f)}});
+const imb=document.getElementById('imbox');imb.addEventListener('dragover',e=>e.preventDefault());imb.addEventListener('drop',e=>{e.preventDefault();imAddFiles(e.dataTransfer.files)});
+imCol(true);imR();
+function btCol(f){const b=document.getElementById('btbox');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById('btstar').textContent=c?'▸':'▾';S.bt_open=!c;localStorage.setItem(KEY,JSON.stringify(S))}
+function btSec(id,f){const t=document.getElementById(id);const c=f===undefined?!t.classList.contains('c'):f;t.classList.toggle('c',c);t.querySelector('.bs').textContent=c?'▸':'▾';S['bt_c_'+id]=c;localStorage.setItem(KEY,JSON.stringify(S))}
+btCol(true);btSec('bt1',!!S.bt_c_bt1);btSec('bt2',!!S.bt_c_bt2);
+async function imPaste(){try{const items=await navigator.clipboard.read(),fs=[];
+ for(const it of items){const t=it.types.find(x=>x.startsWith('image/'));if(t){const b=await it.getType(t);fs.push(new File([b],'paste.'+t.split('/')[1],{type:t}))}}
+ if(fs.length)imAddFiles(fs);else alert('No image on the clipboard. Copy a screenshot first.')}
+ catch(e){alert('Could not read the clipboard. Tap and hold in the dashed box below, then choose Paste.');document.getElementById('impz').focus()}}
+document.getElementById('impz').addEventListener('input',e=>{setTimeout(()=>{if(!e.target.querySelector('img'))return;e.target.innerHTML='Fallback: tap and hold here, then choose Paste'},0)});
+const GA={"pa": [0, 2000, 4000, 6000, 8000, 10000, 12000], "t1": {"54": [2.55], "50": [3.14, 2.01], "46": [3.62, 2.42, 1.35], "42": [4.14, 3.06, 1.74, 0.72], "38": [4.72, 3.62, 2.48, 1.11, 0.12], "34": [5.28, 4.16, 3.08, 1.93, 0.49], "30": [5.85, 4.64, 3.56, 2.56, 0.89], "26": [5.85, 4.99, 3.95, 2.96, 1.31, 0.29], "22": [5.86, 4.98, 4.14, 3.25, 1.74, 0.69], "18": [5.86, 4.98, 4.14, 3.33, 2.18, 1.09], "14": [5.87, 4.97, 4.14, 3.34, 2.62, 1.52, 0.28], "10": [5.87, 4.97, 4.13, 3.34, 2.62, 1.98, 0.7], "6": [5.88, 4.98, 4.13, 3.34, 2.62, 1.98, 1.12], "2": [5.88, 4.99, 4.14, 3.34, 2.62, 1.99, 1.14]}, "t2": {"90": [-2.4, -2.73, -3.05, -3.37, -3.68, -3.97, -4.27, -4.55], "85": [-2.1, -2.38, -2.66, -2.93, -3.19, -3.45, -3.7, -3.95], "80": [-1.71, -1.94, -2.15, -2.37, -2.58, -2.79, -2.99, -3.19], "75": [-1.23, -1.39, -1.54, -1.7, -1.85, -1.99, -2.14, -2.28], "70": [-0.66, -0.75, -0.83, -0.91, -0.99, -1.07, -1.14, -1.22], "65": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "60": [0.71, 0.8, 0.88, 0.97, 1.06, 1.15, 1.25, 1.34], "55": [1.65, 1.84, 2.05, 2.25, 2.46, 2.67, 2.88, 3.1], "50": [2.8, 3.14, 3.48, 3.83, 4.19, 4.54, 4.91, 5.28], "45": [4.18, 4.68, 5.2, 5.72, 6.24, 6.78, 7.32, 7.86], "40": [5.77, 6.47, 7.19, 7.9, 8.63, 9.37, 10.11, 10.86]}, "t3": {"VREF40": [-0.64, -0.65, -0.66, -0.67, -0.67, -0.68, -0.68, -0.68, -0.68, -0.68, -0.68], "VREF40+5": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "VREF40+10": [0.09, 0.09, 0.1, 0.1, 0.1, 0.11, 0.11, 0.11, 0.11, 0.1, 0.1], "VREF40+15": [0.13, 0.13, 0.14, 0.14, 0.14, 0.14, 0.14, 0.14, 0.13, 0.12, 0.12], "VREF40+20": [0.13, 0.12, 0.12, 0.11, 0.11, 0.1, 0.09, 0.08, 0.07, 0.06, 0.05], "VREF40+25": [0.08, 0.06, 0.04, 0.02, 0.0, -0.02, -0.04, -0.06, -0.08, -0.1, -0.11], "VREF40+30": [-0.02, -0.06, -0.1, -0.14, -0.18, -0.22, -0.25, -0.28, -0.31, -0.34, -0.36]}};
+const GN={"pa": [0, 2000, 4000, 6000, 8000, 10000], "t1": {"54": [2.91], "50": [3.58, 2.52], "46": [4.09, 3.17, 2.12], "42": [4.6, 3.64, 2.72, 1.66], "38": [5.12, 4.11, 3.16, 2.18, 1.09], "34": [5.64, 4.62, 3.63, 2.62, 1.48, 0.55], "30": [6.19, 5.08, 4.02, 2.99, 1.89, 0.97], "26": [6.22, 5.44, 4.31, 3.27, 2.24, 1.3], "22": [6.25, 5.46, 4.53, 3.46, 2.48, 1.53], "18": [6.27, 5.48, 4.54, 3.63, 2.64, 1.7], "14": [6.3, 5.5, 4.55, 3.65, 2.78, 1.84], "10": [6.32, 5.51, 4.57, 3.66, 2.79, 1.97], "6": [6.34, 5.53, 4.58, 3.67, 2.8, 1.99], "2": [6.36, 5.54, 4.59, 3.68, 2.81, 2.0]}, "t2": {"85": [-2.9, -3.11, -3.43, -3.78, -4.09, -4.4, -4.72, -5.04], "80": [-2.43, -2.67, -2.95, -3.24, -3.51, -3.77, -4.05, -4.32], "75": [-1.93, -2.14, -2.37, -2.6, -2.81, -3.03, -3.25, -3.47], "70": [-1.38, -1.54, -1.7, -1.86, -2.02, -2.17, -2.33, -2.49], "65": [-0.75, -0.83, -0.92, -1.01, -1.09, -1.18, -1.26, -1.34], "60": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "55": [0.88, 0.98, 1.08, 1.18, 1.29, 1.39, 1.49, 1.59], "50": [1.96, 2.16, 2.37, 2.6, 2.82, 3.05, 3.29, 3.54], "45": [3.22, 3.53, 3.86, 4.23, 4.59, 4.98, 5.41, 5.88], "40": [4.67, 5.09, 5.55, 6.09, 6.6, 7.18, 7.85, 8.59]}, "t3": {"VREF40": [-0.17, -0.16, -0.17, -0.17, -0.18, -0.18, -0.19, -0.19, -0.19, -0.19, -0.19, -0.19, -0.19, -0.18], "VREF40+5": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "VREF40+10": [0.11, 0.1, 0.1, 0.1, 0.1, 0.1, 0.09, 0.09, 0.09, 0.08, 0.08, 0.07, 0.07, 0.08], "VREF40+15": [0.18, 0.16, 0.14, 0.13, 0.12, 0.12, 0.11, 0.1, 0.09, 0.08, 0.07, 0.06, 0.06, 0.05], "VREF40+20": [0.2, 0.16, 0.13, 0.11, 0.09, 0.07, 0.06, 0.04, 0.03, 0.01, -0.01, -0.03, -0.04, -0.05], "VREF40+25": [0.17, 0.12, 0.08, 0.04, 0.0, -0.03, -0.06, -0.08, -0.1, -0.13, -0.16, -0.19, -0.21, -0.23], "VREF40+30": [0.1, 0.04, -0.02, -0.08, -0.13, -0.18, -0.22, -0.26, -0.29, -0.33, -0.36, -0.4, -0.44, -0.48]}};
+const GD={ga:GA,gn:GN};
+function gaCol(p,f){const b=document.getElementById(p+'box');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById(p+'star').textContent=c?'▸':'▾';S[p+'_open']=!c;localStorage.setItem(KEY,JSON.stringify(S))}
+function gaIx(a,x){if(x<a[0]||x>a[a.length-1])return null;let i=0;while(i<a.length-2&&x>a[i+1])i++;return [i,(x-a[i])/(a[i+1]-a[i])]}
+function gaBi(g,r,c){let v=0;for(const [dr,wr] of [[0,1-r[1]],[1,r[1]]])for(const [dc,wc] of [[0,1-c[1]],[1,c[1]]]){const w=wr*wc;if(w>1e-9){const z=g[r[0]+dr]&&g[r[0]+dr][c[0]+dc];if(z===null||z===undefined)return null;v+=w*z}}return v}
+function gaAx(n){return Array.from({length:n},(_,i)=>i)}
+function ga(p){const D=GD[p],el=k=>document.querySelector('[data-k='+p+'_'+k+']'),n=k=>el(k).value.trim()===''?NaN:+el(k).value,set=(i,t)=>document.getElementById(p+i).textContent=t,r=x=>{x=Math.round(x*100)/100;return x===0?0:x},f=x=>{x=r(x);return (x>0?'+':'')+x.toFixed(2)},gf=document.querySelector('#'+p+'box .gar tr.gf');
+ for(let i=1;i<=6;i++)set(i,'–');const msg=document.getElementById(p+'msg');msg.textContent='';gf.classList.remove('neg');
+ const oat=n('oat'),pa=n('pa'),wt=n('wt'),sp=el('spd').value;if(isNaN(oat)||isNaN(pa)||isNaN(wt)||!sp)return;
+ const oats=Object.keys(D.t1).map(Number).sort((a,b)=>a-b),g1=oats.map(o=>D.pa.map((_,i)=>D.t1[o][i]===undefined?null:D.t1[o][i]));
+ const ro=gaIx(oats,oat),cp=gaIx(D.pa,pa);if(!ro||!cp){msg.textContent='OAT / pressure altitude outside Table 1 range (OAT '+oats[0]+'–'+oats[oats.length-1]+', PA 0–'+D.pa[D.pa.length-1]+').';return}
+ const ref=gaBi(g1,ro,cp);if(ref===null){msg.textContent='OAT / pressure altitude is in a blank area of Table 1.';return}set(1,r(ref).toFixed(2)+' %');
+ const wts=Object.keys(D.t2).map(Number).sort((a,b)=>a-b),g2=wts.map(w=>D.t2[w]),a2=gaAx(g2[0].length),rw=gaIx(wts,wt),cr=gaIx(a2,ref);
+ if(!rw||!cr){msg.textContent=!rw?'Weight outside Table 2 range ('+wts[0]+'–'+wts[wts.length-1]+').':'Reference gradient outside Table 2 range (0–'+a2[a2.length-1]+').';return}
+ const wa=gaBi(g2,rw,cr);set(2,f(wa));const wag=ref+wa;set(3,r(wag).toFixed(2)+' %');
+ const row=D.t3[sp],a3=gaAx(row.length),cw=gaIx(a3,wag);if(!cw){msg.textContent='Weight-adjusted gradient ('+wag.toFixed(2)+') is outside Table 3 range (0–'+a3[a3.length-1]+').';return}
+ const sa=row[cw[0]]*(1-cw[1])+row[cw[0]+1]*cw[1];set(4,f(sa));
+ const co=(el('pk').checked?+el('pk').dataset.v:0)+(+el('ai').value)+(el('ic').checked?+el('ic').dataset.v:0);set(5,f(co));
+ const fin=wag+sa+co;set(6,r(fin).toFixed(2)+' %');gf.classList.toggle('neg',fin<0)}
+const gaTab={};
+function gaT(p,t){gaTab[p]=gaTab[p]===t?null:t;gaR(p)}
+function gaR(p){const D=GD[p],t=gaTab[p],d=document.getElementById(p+'tab');document.querySelectorAll('#'+p+'box .gtb .tba').forEach((b,i)=>b.classList.toggle('on',t==='t'+(i+1)));if(!t){d.innerHTML='';return}
+ const hd=(a,l)=>'<tr><th>'+l+'</th>'+a.map(x=>'<th>'+x+'</th>').join('')+'</tr>';let h='<div class="gtc"><table class="gtt">';
+ if(t==='t1'){h+=hd(D.pa,'OAT \\ PA');Object.keys(D.t1).map(Number).sort((a,b)=>b-a).forEach(o=>{h+='<tr><td>'+o+'</td>'+D.pa.map((_,i)=>'<td>'+(D.t1[o][i]===undefined?'':D.t1[o][i].toFixed(2))+'</td>').join('')+'</tr>'})}
+ if(t==='t2'){const w=Object.keys(D.t2).map(Number).sort((a,b)=>b-a);h+=hd(gaAx(D.t2[w[0]].length),'Wt \\ Ref %');w.forEach(x=>{h+='<tr><td>'+x+'</td>'+D.t2[x].map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'</tr>'})}
+ if(t==='t3'){const k=Object.keys(D.t3);h+=hd(gaAx(D.t3[k[0]].length),'Speed \\ WA %');k.forEach(s=>{h+='<tr><td>'+s+'</td>'+D.t3[s].map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'</tr>'})}
+ d.innerHTML=h+'</table></div>'}
+['ga','gn'].forEach(p=>{document.querySelectorAll('#'+p+'box [data-k]').forEach(e=>{e.addEventListener('input',()=>ga(p));e.addEventListener('change',()=>ga(p))});gaCol(p,true);ga(p)});
+const MV={300:1900,400:2500,500:3100,600:3700,700:4300,800:4900,900:5500,1000:6100,1100:6700,1200:7300,1300:7900,1400:8500,1500:9100,1600:9800,1700:10400,1800:11000,1900:11600,2000:12200};
+function mv(){const s=(i,t)=>document.getElementById('mv'+i).textContent=t,q=k=>document.querySelector('[data-k=mv_'+k+']').value.trim(),msg=document.getElementById('mvmsg'),c=document.getElementById('mv3').parentNode;
+ [1,2,3].forEach(i=>s(i,'–'));msg.textContent='';c.classList.remove('mvok','mvno','mvmg');if(q('mdh')==='')return;const m=+q('mdh');
+ if(isNaN(m)||m<300||m>2000){msg.textContent='MDH outside table range (300–2000 ft).';return}
+ const row=Math.ceil(m/100)*100,req=MV[row];s(1,row);s(2,req+' m');
+ if(q('vis')!==''&&!isNaN(+q('vis'))){const d=+q('vis')-req,st=d<0?['BELOW','mvno']:d<=400?['MARGINAL','mvmg']:['OK','mvok'];s(3,st[0]);c.classList.add(st[1])}}
+let mvOn=false;function mvT(){mvOn=!mvOn;document.querySelector('#mvbox .gtb .tba').classList.toggle('on',mvOn);document.getElementById('mvtab').innerHTML=mvOn?'<div class="gtc"><table class="gtt"><tr><th>MDH (ft)</th><th>Required VIS (m)</th></tr>'+Object.keys(MV).map(k=>'<tr><td>'+k+'</td><td>'+MV[k]+'</td></tr>').join('')+'</table></div>':''}
+document.querySelectorAll('#mvbox [data-k]').forEach(e=>e.addEventListener('input',mv));gaCol('mv',true);mv();
+function crewSum(v){return v?v.split('+').reduce((a,x)=>a+(+x||0),0):0}
+function crewLbl(){const v=document.getElementById('crew').value;void v}
+function pobCalc(){crewLbl();const v=document.getElementById('crew').value;if(!v)return;
+ ['o','i'].forEach(d=>{const nums=document.querySelector('[data-k=pax_'+d+']').value.match(/\d+/g);if(!nums)return;const e=document.querySelector('[data-k=tot_'+d+']');e.value=nums.reduce((a,x)=>a+(+x),0)+crewSum(v);e.dispatchEvent(new Event('input'))})}
+['crew','pax_o','pax_i'].forEach(k=>document.querySelector('[data-k='+k+']').addEventListener('input',pobCalc));crewLbl();
+const LR={"alts": [10, 15, 17, 19, 21, 23, 25, 27, 29, 31], "w": {"85": {"n": [91.8, 95.5, 97.9], "m": [0.561, 0.6, 0.616], "k": [311, 303, 300], "f": [3067, 3033, 3052]}, "80": {"n": [90.1, 94.0, 95.9, 98.5], "m": [0.545, 0.59, 0.603, 0.621], "k": [302, 299, 294, 291], "f": [2875, 2870, 2846, 2886]}, "75": {"n": [88.4, 92.5, 94.0, 96.1], "m": [0.528, 0.579, 0.593, 0.607], "k": [293, 293, 288, 284], "f": [2684, 2709, 2674, 2662]}, "70": {"n": [86.5, 90.7, 92.3, 94.0, 96.2], "m": [0.51, 0.562, 0.582, 0.595, 0.61], "k": [282, 284, 283, 278, 274], "f": [2494, 2518, 2520, 2481, 2487]}, "65": {"n": [84.5, 88.7, 90.4, 92.2, 93.9, 96.4], "m": [0.491, 0.542, 0.563, 0.584, 0.596, 0.612], "k": [271, 274, 274, 273, 268, 265], "f": [2306, 2327, 2330, 2330, 2295, 2317]}, "60": {"n": [82.3, 86.5, 88.3, 90.0, 91.9, 93.7, 96.4], "m": [0.471, 0.521, 0.543, 0.564, 0.585, 0.597, 0.614], "k": [261, 263, 263, 263, 263, 258, 254], "f": [2124, 2137, 2139, 2140, 2143, 2114, 2146]}, "55": {"n": [80.2, 84.2, 85.9, 87.7, 89.5, 91.4, 93.3, 96.2], "m": [0.453, 0.498, 0.52, 0.541, 0.563, 0.585, 0.597, 0.614], "k": [250, 251, 252, 252, 253, 252, 247, 244], "f": [1954, 1948, 1950, 1950, 1953, 1958, 1938, 1971]}, "50": {"n": [77.8, 81.6, 83.4, 85.2, 87.0, 88.7, 90.7, 92.7, 95.7], "m": [0.434, 0.475, 0.495, 0.516, 0.538, 0.561, 0.583, 0.596, 0.613], "k": [240, 239, 239, 240, 241, 241, 241, 236, 233], "f": [1791, 1764, 1762, 1762, 1764, 1767, 1777, 1765, 1793]}, "45": {"n": [75.5, 79.1, 80.6, 82.3, 84.1, 85.9, 87.7, 89.7, 91.8, 94.8], "m": [0.415, 0.452, 0.469, 0.489, 0.511, 0.533, 0.556, 0.578, 0.593, 0.61], "k": [229, 227, 227, 227, 228, 229, 229, 229, 225, 222], "f": [1636, 1594, 1582, 1575, 1577, 1580, 1586, 1600, 1593, 1613]}, "40": {"n": [73.0, 76.2, 77.8, 79.4, 81.0, 82.8, 84.6, 86.4, 88.3, 90.7], "m": [0.395, 0.429, 0.445, 0.462, 0.48, 0.502, 0.525, 0.548, 0.571, 0.589], "k": [218, 215, 215, 214, 214, 215, 216, 216, 216, 214], "f": [1485, 1434, 1416, 1402, 1392, 1394, 1400, 1410, 1421, 1424]}}};
+function lr(){const q=k=>document.querySelector('[data-k=lr_'+k+']').value.trim(),s=(i,t)=>document.getElementById('lr'+i).textContent=t,msg=document.getElementById('lrmsg');
+ [1,2,3,4].forEach(i=>s(i,'–'));msg.textContent='';if(q('wt')===''||q('pa')==='')return;const wt=+q('wt'),pa=+q('pa')/1000;if(isNaN(wt)||isNaN(pa))return;
+ const ws=Object.keys(LR.w).map(Number).sort((a,b)=>a-b),rw=gaIx(ws,wt),cp=gaIx(LR.alts,pa);
+ if(!rw||!cp){msg.textContent='Outside Performance Envelope';return}
+ const out={};for(const k of ['n','m','k','f']){const g=ws.map(w=>LR.alts.map((_,i)=>{const v=LR.w[w][k][i];return v===undefined?null:v}));const v=gaBi(g,rw,cp);if(v===null){msg.textContent='Outside Performance Envelope';return}out[k]=v}
+ s(1,out.n.toFixed(1));s(2,out.m.toFixed(3).replace(/^0/,''));s(3,Math.round(out.k));s(4,Math.round(out.f))}
+let lrOn=false;function lrT(){lrOn=!lrOn;document.querySelector('#lrbox .gtb .tba').classList.toggle('on',lrOn);const d=document.getElementById('lrtab');if(!lrOn){d.innerHTML='';return}
+ const ws=Object.keys(LR.w).map(Number).sort((a,b)=>b-a);let h='<div class="gtc"><table class="gtt"><tr><th>Wt</th><th></th>'+LR.alts.map(a=>'<th>'+a+'</th>').join('')+'</tr>';
+ ws.forEach(w=>{[['n','%N1',1],['m','MACH',3],['k','KIAS',0],['f','FF/ENG',0]].forEach(([k,l,dp],i)=>{h+='<tr>'+(i?'':'<td rowspan="4">'+w+'</td>')+'<td>'+l+'</td>'+LR.alts.map((_,j)=>{const v=LR.w[w][k][j];return '<td>'+(v===undefined?'':(dp==3?v.toFixed(3).replace(/^0/,''):v.toFixed(dp)))+'</td>'}).join('')+'</tr>'})});
+ d.innerHTML=h+'</table></div>'}
+document.querySelectorAll('#lrbox [data-k]').forEach(e=>e.addEventListener('input',lr));gaCol('lr',true);lr();
+const LC={w:[40,45,50,55,60,65,70,75,80,85],t:[10,15,20],v:[[33800,33000,31800],[31400,30500,29200],[29000,27700,25800],[26300,24800,23500],[24100,23000,21600],[22500,21300,19800],[20900,19700,17300],[19200,17400,15000],[17200,15300,12500],[15200,12600,9900]]};
+function lc(){const q=k=>document.querySelector('[data-k=lr_'+k+']'),c=document.getElementById('lrc'),m=document.getElementById('lrcmsg');c.textContent='–';m.textContent='';
+ if(q('wt').value.trim()===''||q('isa').value.trim()==='')return;const wt=+q('wt').value,isa=+q('isa').value;if(isNaN(wt)||isNaN(isa))return;
+ const rw=gaIx(LC.w,wt),ct=gaIx(LC.t,Math.max(isa,10));if(!rw||!ct){m.textContent='Outside Performance Envelope';return}
+ const cap=gaBi(LC.v,rw,ct)-(+q('ai').value||0);c.textContent=(Math.round(cap/100)*100).toLocaleString('en-GB').replace(/,/g,'');
+ const pa=Math.min(31000,Math.floor(cap/1000)*1000);q('pa').value=pa;q('pa').dispatchEvent(new Event('input'))}
+let lcOn=false;function lcT(){lcOn=!lcOn;document.querySelectorAll('#lrbox .gtb .tba')[1].classList.toggle('on',lcOn);const d=document.getElementById('lctab');if(!lcOn){d.innerHTML='';return}
+ let h='<div class="gtc"><table class="gtt"><tr><th>Wt (1000 kg)</th><th>ISA+10°C &amp; below</th><th>ISA+15°C</th><th>ISA+20°C</th></tr>';
+ for(let i=LC.w.length-1;i>=0;i--)h+='<tr><td>'+LC.w[i]+'</td>'+LC.v[i].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ d.innerHTML=h+'</table></div><small>Engine anti-ice on: −1200 ft. Engine and wing anti-ice on: −5500 ft.</small>'}
+['wt','isa','ai'].forEach(k=>document.querySelector('[data-k=lr_'+k+']').addEventListener('input',lc));lc();
+const LX={"alts": [10, 15, 17, 19, 21, 23, 25, 27, 29, 31], "w": {"85": {"n": [87.8, 91.7, 93.4], "m": [0.545, 0.587, 0.599], "k": [302, 297, 292], "f": [2674, 2647, 2625]}, "80": {"n": [86.1, 90.3, 91.8, 93.7], "m": [0.529, 0.577, 0.59, 0.602], "k": [293, 292, 287, 282], "f": [2512, 2508, 2487, 2471]}, "75": {"n": [84.3, 88.6, 90.2, 91.7], "m": [0.513, 0.562, 0.58, 0.593], "k": [284, 284, 282, 277], "f": [2352, 2357, 2348, 2328]}, "70": {"n": [82.4, 86.7, 88.4, 90.1, 91.7], "m": [0.496, 0.545, 0.565, 0.582, 0.595], "k": [275, 275, 275, 272, 267], "f": [2193, 2202, 2200, 2188, 2169]}, "65": {"n": [80.2, 84.6, 86.4, 88.2, 89.8, 91.6], "m": [0.479, 0.527, 0.547, 0.567, 0.584, 0.596], "k": [265, 266, 266, 265, 262, 257], "f": [2034, 2041, 2046, 2043, 2031, 2012]}, "60": {"n": [77.9, 82.4, 84.2, 86.0, 87.8, 89.4], "m": [0.462, 0.507, 0.527, 0.548, 0.568, 0.585], "k": [255, 255, 256, 256, 255, 252], "f": [1881, 1883, 1886, 1890, 1886, 1875]}, "55": {"n": [75.4, 79.9, 81.8, 83.6, 85.4, 87.2, 88.9], "m": [0.444, 0.486, 0.505, 0.526, 0.547, 0.567, 0.585], "k": [245, 245, 245, 245, 245, 244, 242], "f": [1734, 1726, 1728, 1730, 1733, 1729, 1720]}, "50": {"n": [72.8, 77.2, 79.1, 81.0, 82.8, 84.7, 86.5, 88.3, 90.4], "m": [0.425, 0.465, 0.483, 0.502, 0.523, 0.544, 0.565, 0.584, 0.597], "k": [235, 234, 233, 234, 234, 234, 233, 231, 227], "f": [1590, 1574, 1572, 1573, 1574, 1575, 1572, 1568, 1559]}, "45": {"n": [70.0, 74.3, 76.1, 78.0, 79.9, 81.8, 83.7, 85.6, 87.3, 89.4], "m": [0.406, 0.443, 0.46, 0.478, 0.497, 0.518, 0.54, 0.561, 0.581, 0.595], "k": [224, 223, 222, 222, 222, 222, 222, 222, 220, 216], "f": [1452, 1429, 1423, 1418, 1418, 1416, 1418, 1419, 1417, 1408]}, "40": {"n": [67.0, 71.1, 72.9, 74.8, 76.6, 78.5, 80.5, 82.4, 84.3, 86.2], "m": [0.387, 0.421, 0.436, 0.453, 0.47, 0.489, 0.51, 0.532, 0.555, 0.576], "k": [213, 211, 210, 210, 210, 209, 210, 210, 210, 209], "f": [1328, 1286, 1281, 1271, 1265, 1262, 1260, 1262, 1265, 1264]}}};
+function lx(){const q=k=>document.querySelector('[data-k=lx_'+k+']').value.trim(),s=(i,t)=>document.getElementById('lx'+i).textContent=t,msg=document.getElementById('lxmsg');
+ [1,2,3,4].forEach(i=>s(i,'–'));msg.textContent='';if(q('wt')===''||q('pa')==='')return;const wt=+q('wt'),pa=+q('pa')/1000;if(isNaN(wt)||isNaN(pa))return;
+ const ws=Object.keys(LX.w).map(Number).sort((a,b)=>a-b),rw=gaIx(ws,wt),cp=gaIx(LX.alts,pa);
+ if(!rw||!cp){msg.textContent='Outside Performance Envelope';return}
+ const out={};for(const k of ['n','m','k','f']){const g=ws.map(w=>LX.alts.map((_,i)=>{const v=LX.w[w][k][i];return v===undefined?null:v}));const v=gaBi(g,rw,cp);if(v===null){msg.textContent='Outside Performance Envelope';return}out[k]=v}
+ s(1,out.n.toFixed(1));s(2,out.m.toFixed(3).replace(/^0/,''));s(3,Math.round(out.k));s(4,Math.round(out.f))}
+let lxOn=false;function lxT(){lxOn=!lxOn;document.querySelector('#lxbox .gtb .tba').classList.toggle('on',lxOn);const d=document.getElementById('lxtab');if(!lxOn){d.innerHTML='';return}
+ const ws=Object.keys(LX.w).map(Number).sort((a,b)=>b-a);let h='<div class="gtc"><table class="gtt"><tr><th>Wt</th><th></th>'+LX.alts.map(a=>'<th>'+a+'</th>').join('')+'</tr>';
+ ws.forEach(w=>{[['n','%N1',1],['m','MACH',3],['k','KIAS',0],['f','FF/ENG',0]].forEach(([k,l,dp],i)=>{h+='<tr>'+(i?'':'<td rowspan="4">'+w+'</td>')+'<td>'+l+'</td>'+LX.alts.map((_,j)=>{const v=LX.w[w][k][j];return '<td>'+(v===undefined?'':(dp==3?v.toFixed(3).replace(/^0/,''):v.toFixed(dp)))+'</td>'}).join('')+'</tr>'})});
+ d.innerHTML=h+'</table></div>'}
+document.querySelectorAll('#lxbox [data-k]').forEach(e=>e.addEventListener('input',lx));gaCol('lx',true);lx();
+const LQ={w:[40,45,50,55,60,65,70,75,80,85],t:[10,15,20],v:[[32700, 31800, 30700], [30200, 28600, 27100], [27500, 25700, 24200], [24900, 23400, 22200], [23000, 21600, 20300], [21300, 19800, 18300], [19600, 18000, 16500], [18000, 16300, 14600], [16400, 14500, 11700], [14700, 11800, 9100]]};
+function lq(){const q=k=>document.querySelector('[data-k=lx_'+k+']'),c=document.getElementById('lxc'),m=document.getElementById('lxcmsg');c.textContent='–';m.textContent='';
+ if(q('wt').value.trim()===''||q('isa').value.trim()==='')return;const wt=+q('wt').value,isa=+q('isa').value;if(isNaN(wt)||isNaN(isa))return;
+ const rw=gaIx(LQ.w,wt),ct=gaIx(LQ.t,Math.max(isa,10));if(!rw||!ct){m.textContent='Outside Performance Envelope';return}
+ const cap=gaBi(LQ.v,rw,ct)-(+q('ai').value||0);c.textContent=(Math.round(cap/100)*100).toLocaleString('en-GB').replace(/,/g,'');
+ const pa=Math.min(31000,Math.floor(cap/1000)*1000);q('pa').value=pa;q('pa').dispatchEvent(new Event('input'))}
+let lqOn=false;function lqT(){lqOn=!lqOn;document.querySelectorAll('#lxbox .gtb .tba')[1].classList.toggle('on',lqOn);const d=document.getElementById('lqtab');if(!lqOn){d.innerHTML='';return}
+ let h='<div class="gtc"><table class="gtt"><tr><th>Wt (1000 kg)</th><th>ISA+10°C &amp; below</th><th>ISA+15°C</th><th>ISA+20°C</th></tr>';
+ for(let i=LQ.w.length-1;i>=0;i--)h+='<tr><td>'+LQ.w[i]+'</td>'+LQ.v[i].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ d.innerHTML=h+'</table></div><small>Engine anti-ice on: −1500 ft. Engine and wing anti-ice on: −6500 ft.</small>'}
+['wt','isa','ai'].forEach(k=>document.querySelector('[data-k=lx_'+k+']').addEventListener('input',lq));lq();
+function stCol(f){const b=document.getElementById('stbox');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById('star').textContent=c?'▸':'▾';S.st_col=c;localStorage.setItem(KEY,JSON.stringify(S))}
+function stReset(){if(!confirm('Reset A/C Status?'))return;
+ const sc=document.getElementById('st_cat');sc.value='';delete S.st_cat;
+ document.querySelectorAll('#stbox textarea[data-k]').forEach(t=>{t.value='';delete S[t.dataset.k];delete S['bg_'+t.dataset.k];t.style.background=''});
+ S.l_flt=[];S.l_qrh=[];S.l_mel=[];localStorage.setItem(KEY,JSON.stringify(S));renderSt();grow()}
+stCol(true);ffCol(true);dpCol(true);aeR("o");aeR("i");
+function renderSt(){renderL('flt');renderL('qrh');renderL('mel');stAct()}
+if(/^normal$/i.test((S.st_nnc||'').trim())){delete S.st_nnc;document.getElementById('st_nnc').value=''}
+document.querySelectorAll('#stbox [data-k]').forEach(e=>e.addEventListener('input',stAct));
+renderSt();
+function clearAll(){if(!confirm('Clear all daily data?'))return;
+ Object.keys(S).forEach(k=>delete S[k]);
+ localStorage.setItem(KEY,JSON.stringify(S));
+ els.forEach(e=>{
+  if(e.type==='checkbox')e.checked=false;else if(e.tagName==='SELECT'){e.selectedIndex=0;e.value=e.options[0].value}else e.value=e.defaultValue;e.style.background=''});
+ renderTb('o');renderTb('i');lmc();fuel();ff();style();renderSt();grow();aeR('o');aeR('i');imClear();ga('ga');ga('gn');mv();lr();lc();lx();lq();crewLbl();
+ if(brush)toggleBrush();document.getElementById('sav').textContent='cleared';}
+</script></body></html>
