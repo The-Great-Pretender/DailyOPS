@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2b4f81"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OPS Brief"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <title>Daily OPS Brief v0.1</title>
 <style>
 :root{--navy:#2b4f81;--blue:#8fa8d8;--green:#b5d19a;--low:#aac4ff;--med:#ffd966;--high:#ff8a80;--mod:#f5ee3a}
@@ -410,4 +411,5 @@ function clearAll(){if(!confirm('Clear all daily data?'))return;
   if(e.type==='checkbox')e.checked=false;else if(e.tagName==='SELECT'){e.selectedIndex=0;e.value=e.options[0].value}else e.value=e.defaultValue;e.style.background=''});
  renderTb('o');renderTb('i');lmc();fuel();ff();style();renderSt();grow();aeR('o');aeR('i');imClear();ga('ga');ga('gn');mv();lr();lc();lx();lq();crewLbl();
  if(brush)toggleBrush();document.getElementById('sav').textContent='cleared';}
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})})}</script>
+</body></html>
