@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#2b3236"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OPS Brief"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<title>Daily OPS Brief v0.211</title>
+<title>Daily OPS Brief v0.22</title>
 <style>
 :root{--navy:#2b4f81;--blue:#8fa8d8;--green:#b5d19a;--low:#aac4ff;--med:#ffd966;--high:#ff8a80;--mod:#f5ee3a}
 *{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#dfe4ee;color:#111}
@@ -113,7 +113,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(max(env(
 @media print{body::before{display:none}}
 @media print{body{padding-top:0}}
 #imclose{position:fixed;top:48px;right:18px;z-index:100;padding:12px 20px;font-size:18px;font-weight:700;border:2px solid #fff;border-radius:10px;background:#c62828;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
-.nfou{display:inline-block;font-size:10px;font-weight:700;color:#ff5252;letter-spacing:.3px;vertical-align:middle}
+.nfou{display:inline-block;font-size:10px;font-weight:700;color:#d32f2f;margin-left:6px;white-space:nowrap;letter-spacing:.3px;vertical-align:middle}
 /* dark mode - follows the iPad system setting */
 :root{color-scheme:light dark}
 @media (prefers-color-scheme:dark){
@@ -178,8 +178,9 @@ textarea,input,select{color:inherit}
 select option{background:#232b30;color:#e6eaed}
 [data-k=tot_o],[data-k=tot_i]{color:#ff6b6b}
 }
+textarea.wxg{width:100%;box-sizing:border-box;resize:none;overflow:hidden;font:inherit;min-height:0;display:block}
 </style></head><body>
-<aside id="side"><header><h1>Daily OPS Brief v0.211 <span class="nfou">NOT FOR OPERATIONAL USE</span></h1><span style="font-size:11px;color:#789">build 15-Dec-2026 b</span><span id="sav" style="font-size:12px;color:#567"></span>
+<aside id="side"><header><h1>Daily OPS Brief v0.22</h1><span style="font-size:11px;color:#789">build 15-Dec-2026 b</span><span id="sav" style="font-size:12px;color:#567"></span>
 <span id="pal" class="noprint"><button id="brush" onclick="toggleBrush()">🎨 Colour</button>
 <span id="sw" style="display:none"></span></span><button onclick="clearAll()">Clear for new day</button><button onclick="print()">Print</button></header>
 <nav id="tabs"><button id="tabmain" class="on" onclick="tab('main')">Brief</button><button id="tabim" onclick="tab('im')">Screenshots</button><button id="tabnn" onclick="tab('nn')">Non-normal</button></nav></aside>
@@ -194,7 +195,7 @@ select option{background:#232b30;color:#e6eaed}
   <tr><th colspan="3">Joint Briefing</th></tr>
   <tr><td class="l">Flt Time</td><td><input data-k="ft_o" class="big" placeholder="-"></td><td><input data-k="ft_i" class="big" placeholder="-"></td></tr>
   <tr><td class="l">Planned PAX and Cargo</td><td><input data-k="pc_o" class="big" placeholder="-/-"></td><td><input data-k="pc_i" class="big" placeholder="-/-"></td></tr>
-  <tr><td class="l">Wx (Enr / Dest)</td><td><input data-k="wx_o" placeholder="nil/nil"></td><td><input data-k="wx_i" placeholder="nil/nil"></td></tr>
+  <tr><td class="l">Wx Enr / Dest</td><td><textarea class="wxg" data-k="wx_o" rows="1" placeholder="nil/nil"></textarea></td><td><textarea class="wxg" data-k="wx_i" rows="1" placeholder="nil/nil"></textarea></td></tr>
   <tr><td class="l">Turb (Time)</td><td><div class="tb" data-tb="o"></div></td><td><div class="tb" data-tb="i"></div></td></tr>
   <tr><td class="l">Divert / G/A risk</td><td><div class="rkp"><div><small>Divert</small><select data-k="rk_o" class="rk rv-nil"><option>nil</option><option>LOW</option><option>MED</option><option>HIGH</option></select></div><div><small>G/A</small><select data-k="rk2_o" class="rk rv-nil"><option>nil</option><option>LOW</option><option>MED</option><option>HIGH</option></select></div></div></td><td><div class="rkp"><div><small>Divert</small><select data-k="rk_i" class="rk rv-nil"><option>nil</option><option>LOW</option><option>MED</option><option>HIGH</option></select></div><div><small>G/A</small><select data-k="rk2_i" class="rk rv-nil"><option>nil</option><option>LOW</option><option>MED</option><option>HIGH</option></select></div></div></td></tr>
   <tr><td class="l">P1 / P2</td><td colspan="2"><input data-k="p12"></td></tr>
@@ -253,7 +254,7 @@ select option{background:#232b30;color:#e6eaed}
 <main id="nnpage" style="display:none">
 <section>
  <div class="card st" id="stbox" style="margin-top:10px"><div class="sth"><span class="tt" onclick="stCol()"><span id="star">▾</span> A/C Status<span id="stsum"></span></span><button onclick="stReset()">Reset</button></div><div id="stbody">
- <div class="stp1"><select data-k="st_cat" id="st_cat" class="stcat"><option value="">-</option><option>APU</option><option>BLEED</option><option>DOOR</option><option>ELEC</option><option>F/CTL</option><option>FUEL</option><option>GEAR</option><option>HYD</option><option>MISC</option></select><label>FAULT<textarea data-k="st_nnc" id="st_nnc" rows="1" placeholder="NORMAL"></textarea></label></div>
+ <div class="stp1"><select data-k="st_cat" id="st_cat" class="stcat"><option value="">-</option><option>APU</option><option>BLEED</option><option>COND</option><option>DOOR</option><option>ELEC</option><option>F/CTL</option><option>FUEL</option><option>GEAR</option><option>HYD</option><option>MISC</option></select><label>FAULT<textarea data-k="st_nnc" id="st_nnc" rows="1" placeholder="NORMAL"></textarea></label></div>
  <div id="l_flt"></div><div style="padding:0 6px 4px"><button class="tba" onclick="addL('flt')">+ fault line</button></div>
  <div class="ssh cap">CAPABILITY CHANGE (WRAF)</div>
  <div class="stp"><b>ENROUTE</b><textarea class="gt" rows="1" data-k="st_en" placeholder="Enroute limitations"></textarea></div>
@@ -263,7 +264,7 @@ select option{background:#232b30;color:#e6eaed}
  <div class="ssh qrh">QRH NOTES</div><div id="l_qrh"></div><button class="tba" onclick="addL('qrh')">+ line</button>
  <div class="ssh mel">MEL – AFFECTS SUBSEQUENT DISPATCH</div><div id="l_mel"></div><button class="tba" onclick="addL('mel')">+ item</button></div>
 </div>
- <div class="ref col" id="bcbox" style="margin-top:12px;padding:6px 8px"><b class="gat" onclick="gaCol('bc')" style="cursor:pointer;display:block;padding:4px 6px;border-radius:8px;user-select:none;background:#eceff4"><span id="bcstar">▸</span> Brake Cooling Schedule</b><div id="bcbody" class="gbody">
+ <div class="ref col" id="bcbox" style="margin-top:12px;padding:6px 8px"><b class="gat" onclick="gaCol('bc')" style="cursor:pointer;display:block;padding:4px 6px;border-radius:8px;user-select:none;background:#eceff4"><span id="bcstar">▸</span> Brake Cooling Schedule <span class="nfou">NOT FOR OPERATIONAL USE</span></b><div id="bcbody" class="gbody">
  <div class="gag"><label>Weight (1000 kg)<input data-k="bc_wt" inputmode="decimal"></label><label>OAT (°C)<input data-k="bc_oat" inputmode="decimal"></label><label>Pressure alt (ft)<input data-k="bc_pa" inputmode="numeric"></label><label>Brakes-on speed (KIAS)<input data-k="bc_spd" inputmode="numeric"></label><label>Wind (kt) <small>headwind +, tailwind −</small><input data-k="bc_wd" inputmode="decimal"></label><label>Event<select data-k="bc_ev"><option value="">-</option><option value="RTO">RTO MAX MAN</option><option value="MM">Landing MAX MAN</option><option value="MA">Landing MAX AUTO</option><option value="A3">Landing AUTOBRAKE 3</option><option value="A2">Landing AUTOBRAKE 2</option><option value="A1">Landing AUTOBRAKE 1</option></select></label><label>Reverse thrust<select data-k="bc_rv"><option value="n">None</option><option value="r">Two engine detent</option></select></label><label>Residual energy <small>(optional, M ft-lb)</small><input data-k="bc_res" inputmode="decimal"></label><label>Taxi miles <small>(optional, +1.0 each)</small><input data-k="bc_tx" inputmode="decimal"></label></div>
  <table class="gar"><tr><td>Corrected brakes-on speed (KIAS)</td><td id="bc1">–</td></tr><tr><td>Reference energy (Table 1)</td><td id="bc2">–</td></tr><tr><td>Adjusted energy (Table 2)</td><td id="bc3">–</td></tr><tr><td>Total energy incl. residual / taxi</td><td id="bc4">–</td></tr><tr class="gf"><td>Cat N carbon: cooling (flight, gear down / ground, min)</td><td id="bc6">–</td></tr></table>
  <div id="bcmsg" class="gmsg"></div><small style="color:#789">Energies in millions of foot pounds per brake. Wind: brakes-on speed minus half the headwind or plus 1.5 times the tailwind; if ground speed is used, enter no wind and use sea level, 15°C. Interpolated, not extrapolated. Check against the source tables.</small>
@@ -368,7 +369,7 @@ function r5(s){s=s.trim();let m=s.match(/^(\d{1,2})\D+(\d{1,2})$/)||s.match(/^(\
  return String(Math.floor(t/60)).padStart(2,'0')+String(t%60).padStart(2,'0')}
 document.querySelectorAll('[data-k=ft_o],[data-k=ft_i]').forEach(e=>{e.inputMode='numeric';e.addEventListener('change',()=>{
  e.value=r5(e.value);S[e.dataset.k]=e.value;localStorage.setItem(KEY,JSON.stringify(S))})});
-const LCFG={flt:{cats:['','APU','BLEED','DOOR','ELEC','F/CTL','FUEL','GEAR','HYD','MISC'],ph:'Additional fault'},qrh:{tags:null,ph:'QRH note e.g. Use flaps 15 landing, VREF +10'},mel:{tags:['A','B','C','D','N'],ph:'MEL item / ref / limitation'}};
+const LCFG={flt:{cats:['','APU','BLEED','COND','DOOR','ELEC','F/CTL','FUEL','GEAR','HYD','MISC'],ph:'Additional fault'},qrh:{tags:null,ph:'QRH note e.g. Use flaps 15 landing, VREF +10'},mel:{tags:['A','B','C','D','N'],ph:'MEL item / ref / limitation'}};
 function LL(k){return S['l_'+k]||[]}
 function LS(k,a){S['l_'+k]=a;localStorage.setItem(KEY,JSON.stringify(S));stAct()}
 function renderL(k){const box=document.getElementById('l_'+k);box.innerHTML='';const a=LL(k),c=LCFG[k];
@@ -390,8 +391,8 @@ function stAct(){const f=ks=>ks.some(x=>(S[x]||'').trim());
 document.addEventListener('click',()=>setTimeout(grow,0));
 function tab(t){[['main','mainpage'],['im','impage'],['nn','nnpage']].forEach(p=>{document.getElementById(p[1]).style.display=t===p[0]?'':'none';document.getElementById('tab'+(p[0]==='main'?'main':p[0])).classList.toggle('on',t===p[0])});grow();window.scrollTo(0,0)}
 const _sa=stAct;stAct=function(){_sa();document.getElementById('tabnn').classList.toggle('alert',document.getElementById('stbox').classList.contains('act'))};
-function grow(){document.querySelectorAll('#stbox textarea,.nbox textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'})}
-document.querySelectorAll('#stbox textarea,.nbox textarea').forEach(t=>t.addEventListener('input',grow));window.addEventListener('resize',grow);grow();
+function grow(){document.querySelectorAll('#stbox textarea,.nbox textarea,textarea.wxg').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'})}
+document.querySelectorAll('#stbox textarea,.nbox textarea,textarea.wxg').forEach(t=>t.addEventListener('input',grow));window.addEventListener('resize',grow);grow();
 function ffCol(f){const b=document.getElementById('ffbox');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById('ffstar').textContent=c?'▸':'▾';S.ff_col=c;localStorage.setItem(KEY,JSON.stringify(S))}
 function dpCol(f){const b=document.getElementById('dpbox');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById('dpstar').textContent=c?'▸':'▾';S.dp_col=c;localStorage.setItem(KEY,JSON.stringify(S))}
 function aeSave(){localStorage.setItem(KEY,JSON.stringify(S))}
