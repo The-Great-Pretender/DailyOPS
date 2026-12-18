@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2b3236"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OPS Brief"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<title>Daily OPS Brief v0.21</title>
+<title>Daily OPS Brief v0.211</title>
 <style>
 :root{--navy:#2b4f81;--blue:#8fa8d8;--green:#b5d19a;--low:#aac4ff;--med:#ffd966;--high:#ff8a80;--mod:#f5ee3a}
 *{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#dfe4ee;color:#111}
@@ -101,11 +101,11 @@ main{max-width:none;gap:10px;padding:10px}
 .ref{border-width:2px;border-radius:8px;padding:8px 10px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .ref:not(.gbl):not(.gbg){border-color:#8a959b;border-left:4px solid var(--teal)}
 @media(max-width:760px){body{padding-left:0}#side{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px}#side header h1{border:0;margin:0}#side #tabs{flex-direction:row}#side #pal{margin:0}#side header button{width:auto}}
-.grid4{gap:8px}.nbox{border:1px solid #8a959b;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1);background:#fff;display:flex;flex-direction:column}.nbox textarea{flex:1}
+.grid4{gap:8px}.nbox{border:1px solid #8a959b;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1);background:#fff;display:flex;flex-direction:column}.nbox textarea{flex:none;overflow:hidden;resize:none}
 #impage{grid-template-columns:1fr}#impage section>.ref:first-child{margin-top:0!important}
 @media print{#side{display:none}body{padding-left:0}}
 </style></head><body>
-<aside id="side"><header><h1>Daily OPS Brief v0.21</h1><span style="font-size:11px;color:#789">build 15-Dec-2026 b</span><span id="sav" style="font-size:12px;color:#567"></span>
+<aside id="side"><header><h1>Daily OPS Brief v0.211</h1><span style="font-size:11px;color:#789">build 15-Dec-2026 b</span><span id="sav" style="font-size:12px;color:#567"></span>
 <span id="pal" class="noprint"><button id="brush" onclick="toggleBrush()">🎨 Colour</button>
 <span id="sw" style="display:none"></span></span><button onclick="clearAll()">Clear for new day</button><button onclick="print()">Print</button></header>
 <nav id="tabs"><button id="tabmain" class="on" onclick="tab('main')">Brief</button><button id="tabim" onclick="tab('im')">Screenshots</button><button id="tabnn" onclick="tab('nn')">Non-normal</button></nav></aside>
@@ -316,8 +316,8 @@ function stAct(){const f=ks=>ks.some(x=>(S[x]||'').trim());
 document.addEventListener('click',()=>setTimeout(grow,0));
 function tab(t){[['main','mainpage'],['im','impage'],['nn','nnpage']].forEach(p=>{document.getElementById(p[1]).style.display=t===p[0]?'':'none';document.getElementById('tab'+(p[0]==='main'?'main':p[0])).classList.toggle('on',t===p[0])});grow();window.scrollTo(0,0)}
 const _sa=stAct;stAct=function(){_sa();document.getElementById('tabnn').classList.toggle('alert',document.getElementById('stbox').classList.contains('act'))};
-function grow(){document.querySelectorAll('#stbox textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'})}
-document.querySelectorAll('#stbox textarea').forEach(t=>t.addEventListener('input',grow));grow();
+function grow(){document.querySelectorAll('#stbox textarea,.nbox textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'})}
+document.querySelectorAll('#stbox textarea,.nbox textarea').forEach(t=>t.addEventListener('input',grow));window.addEventListener('resize',grow);grow();
 function ffCol(f){const b=document.getElementById('ffbox');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById('ffstar').textContent=c?'▸':'▾';S.ff_col=c;localStorage.setItem(KEY,JSON.stringify(S))}
 function dpCol(f){const b=document.getElementById('dpbox');const c=f===undefined?!b.classList.contains('col'):f;b.classList.toggle('col',c);document.getElementById('dpstar').textContent=c?'▸':'▾';S.dp_col=c;localStorage.setItem(KEY,JSON.stringify(S))}
 function aeSave(){localStorage.setItem(KEY,JSON.stringify(S))}
@@ -392,7 +392,7 @@ document.querySelectorAll('#mvbox [data-k]').forEach(e=>e.addEventListener('inpu
 function crewSum(v){return v?v.split('+').reduce((a,x)=>a+(+x||0),0):0}
 function crewLbl(){const v=document.getElementById('crew').value;void v}
 function pobCalc(){crewLbl();const v=document.getElementById('crew').value;if(!v)return;
- ['o','i'].forEach(d=>{const nums=document.querySelector('[data-k=pax_'+d+']').value.split('/')[0].match(/\d+/);if(!nums)return;const e=document.querySelector('[data-k=tot_'+d+']');e.value=nums.reduce((a,x)=>a+(+x),0)+crewSum(v);e.dispatchEvent(new Event('input'))})}
+ ['o','i'].forEach(d=>{const nums=document.querySelector('[data-k=pax_'+d+']').value.split('/')[0].match(/\d+/g);if(!nums)return;const e=document.querySelector('[data-k=tot_'+d+']');e.value=nums.reduce((a,x)=>a+(+x),0)+crewSum(v);e.dispatchEvent(new Event('input'))})}
 ['crew','pax_o','pax_i'].forEach(k=>document.querySelector('[data-k='+k+']').addEventListener('input',pobCalc));crewLbl();
 const LR={"alts": [10, 15, 17, 19, 21, 23, 25, 27, 29, 31], "w": {"85": {"n": [91.8, 95.5, 97.9], "m": [0.561, 0.6, 0.616], "k": [311, 303, 300], "f": [3067, 3033, 3052]}, "80": {"n": [90.1, 94.0, 95.9, 98.5], "m": [0.545, 0.59, 0.603, 0.621], "k": [302, 299, 294, 291], "f": [2875, 2870, 2846, 2886]}, "75": {"n": [88.4, 92.5, 94.0, 96.1], "m": [0.528, 0.579, 0.593, 0.607], "k": [293, 293, 288, 284], "f": [2684, 2709, 2674, 2662]}, "70": {"n": [86.5, 90.7, 92.3, 94.0, 96.2], "m": [0.51, 0.562, 0.582, 0.595, 0.61], "k": [282, 284, 283, 278, 274], "f": [2494, 2518, 2520, 2481, 2487]}, "65": {"n": [84.5, 88.7, 90.4, 92.2, 93.9, 96.4], "m": [0.491, 0.542, 0.563, 0.584, 0.596, 0.612], "k": [271, 274, 274, 273, 268, 265], "f": [2306, 2327, 2330, 2330, 2295, 2317]}, "60": {"n": [82.3, 86.5, 88.3, 90.0, 91.9, 93.7, 96.4], "m": [0.471, 0.521, 0.543, 0.564, 0.585, 0.597, 0.614], "k": [261, 263, 263, 263, 263, 258, 254], "f": [2124, 2137, 2139, 2140, 2143, 2114, 2146]}, "55": {"n": [80.2, 84.2, 85.9, 87.7, 89.5, 91.4, 93.3, 96.2], "m": [0.453, 0.498, 0.52, 0.541, 0.563, 0.585, 0.597, 0.614], "k": [250, 251, 252, 252, 253, 252, 247, 244], "f": [1954, 1948, 1950, 1950, 1953, 1958, 1938, 1971]}, "50": {"n": [77.8, 81.6, 83.4, 85.2, 87.0, 88.7, 90.7, 92.7, 95.7], "m": [0.434, 0.475, 0.495, 0.516, 0.538, 0.561, 0.583, 0.596, 0.613], "k": [240, 239, 239, 240, 241, 241, 241, 236, 233], "f": [1791, 1764, 1762, 1762, 1764, 1767, 1777, 1765, 1793]}, "45": {"n": [75.5, 79.1, 80.6, 82.3, 84.1, 85.9, 87.7, 89.7, 91.8, 94.8], "m": [0.415, 0.452, 0.469, 0.489, 0.511, 0.533, 0.556, 0.578, 0.593, 0.61], "k": [229, 227, 227, 227, 228, 229, 229, 229, 225, 222], "f": [1636, 1594, 1582, 1575, 1577, 1580, 1586, 1600, 1593, 1613]}, "40": {"n": [73.0, 76.2, 77.8, 79.4, 81.0, 82.8, 84.6, 86.4, 88.3, 90.7], "m": [0.395, 0.429, 0.445, 0.462, 0.48, 0.502, 0.525, 0.548, 0.571, 0.589], "k": [218, 215, 215, 214, 214, 215, 216, 216, 216, 214], "f": [1485, 1434, 1416, 1402, 1392, 1394, 1400, 1410, 1421, 1424]}}};
 function lr(){const q=k=>document.querySelector('[data-k=lr_'+k+']').value.trim(),s=(i,t)=>document.getElementById('lr'+i).textContent=t,msg=document.getElementById('lrmsg');
