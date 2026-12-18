@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2b3236"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OPS Brief"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#2b3236"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OPS Brief"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <title>Daily OPS Brief v0.211</title>
 <style>
 :root{--navy:#2b4f81;--blue:#8fa8d8;--green:#b5d19a;--low:#aac4ff;--med:#ffd966;--high:#ff8a80;--mod:#f5ee3a}
@@ -104,8 +104,82 @@ main{max-width:none;gap:10px;padding:10px}
 .grid4{gap:8px}.nbox{border:1px solid #8a959b;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1);background:#fff;display:flex;flex-direction:column}.nbox textarea{flex:none;overflow:hidden;resize:none}
 #impage{grid-template-columns:1fr}#impage section>.ref:first-child{margin-top:0!important}
 @media print{#side{display:none}body{padding-left:0}}
+
+/* extra top space for iPad window bar */
+body{padding-top:calc(max(env(safe-area-inset-top),24px) + 30px)}#side{padding-top:calc(max(env(safe-area-inset-top),24px) + 34px)}
+@media(max-width:760px){#side{padding-top:calc(max(env(safe-area-inset-top),24px) + 30px)}}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(max(env(safe-area-inset-top),24px) + 18px);background:#e6e9eb;z-index:50;pointer-events:none}
+@media (prefers-color-scheme:dark){body::before{background:#14181b}}
+@media print{body::before{display:none}}
+@media print{body{padding-top:0}}
+#imclose{position:fixed;top:48px;right:18px;z-index:100;padding:12px 20px;font-size:18px;font-weight:700;border:2px solid #fff;border-radius:10px;background:#c62828;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.nfou{display:inline-block;font-size:10px;font-weight:700;color:#ff5252;letter-spacing:.3px;vertical-align:middle}
+/* dark mode - follows the iPad system setting */
+:root{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+:root{--navy:#3a5f94;--blue:#3b5478;--green:#3d5a35}
+body{background:#14181b;color:#e6eaed}
+header{background:#1d2428}
+header h1{color:#cfe0f5}
+button,.tba,.sth button,.ptr .pn,.ptr button.s,.imw button,.dgt span,.stcat,.stcat2,.crewsel,.calc select,.dps,.aer input.big,.fu input,.gag input,.gag select,.gac select,.stp input,.stp textarea,.stp1 textarea,.str textarea.fltx,.str select,.calc input,.pti{background:#232b30;color:#e6eaed;border-color:#5a666d}
+.dgt input:checked+span{background:#c62828;color:#fff;border-color:#c62828}
+.card,.ref,.nbox,.bt .bl,.bt .bh,.bt .bn{background:#1c2226;color:#e6eaed}
+.card,.nbox,.ref:not(.gbl):not(.gbg){border-color:#5a666d}
+table,td,th,.gtt,.split>div,.nbox{border-color:#5a666d}
+.bt,.bt td,.bt tbody{border-color:#8a959b}
+th{background:#3a5f94;color:#fff}
+td.l{background:#232b30;color:#aab6bd}
+input:focus,textarea:focus,select:focus{background:#2d3a2a}
+input::placeholder,textarea::placeholder{color:#7d8a92}
+input.big::placeholder,#st_nnc::placeholder{color:#6f7b82}
+.nil{color:#8a959b}
+.rkp small,.fu label,.fr small,.gag,.stp,.stp1,.tba{color:#9fb0ba}
+.stp b{color:#cfd8dc}
+.fft th{background:#263640;color:#cfe0f5}
+.sth{background:#2b3439;color:#e6eaed}
+.st{border-color:#5a666d}.st.act{border-color:#e65100}.st.act .sth{background:#ffa726;color:#000}.st.act .sth button{color:#000}
+.ssh{background:#2b3439;color:#cfd8dc}
+.ssh.cap.on{background:#ffa726;color:#000}.ssh.qrh.on{background:#4a6fb5;color:#fff}
+.k-N{background:#232b30}.k-C{color:#000}.k-D{background:#4a6fb5;color:#fff}.k-B{color:#000}
+.low{background:#4a6fb5;color:#fff}.med{color:#000}.high{color:#000}.mod{color:#000}.flag{background:#6b4a1e}
+.dpc.dpOK,.dpc.dpOK .dps{background:#2f6b2a!important;color:#fff}.dpc.dpMonitor,.dpc.dpMonitor .dps{background:#a8650f!important;color:#fff}
+.sv-LGT,.sv-MOD{color:#000}.sv-LGT input,.sv-MOD input,.sv-LGT select,.sv-MOD select{color:#000}
+.rv-LOW,.rv-MED{color:#000}.rv-LOW{background:#4caf50}
+#lmcbox.over{background:#b71c1c;color:#fff}
+.aer,.calc label{color:#cfd8dc}
+.ref u{color:#e6eaed}
+.gbl .gat,.gbl .gar tr.gf td,.gbl .gtb .tba.on,.ptr .pn.open{background:#223a66;color:#cfe0ff}
+.gbg .gat,.gbg .gar tr.gf td,.gbg .gtb .tba.on{background:#1f4a27;color:#cdeec6}
+#lxbox .gtt th,#lxbox .gtt td[rowspan]{background:#223a66;color:#cfe0ff}
+#lrbox .gtt th,#lrbox .gtt td[rowspan]{background:#1f4a27;color:#cdeec6}
+#bcbox .gar tr.gf td{background:#263640}
+.gtt th{background:#2b3439;color:#e6eaed}
+.gtt td{border-color:#4a565d}
+.gtt td:first-child{background:#232b30}
+.gtt td.hit{background:#8a6a10;color:#fff}
+.gtt{border-color:#5a666d}
+.gar tr.mvok td{background:#2f6b2a;color:#fff}.gar tr.mvmg td{background:#a8650f;color:#fff}
+.gmsg,#gamsg,.gar tr.gf.neg td+td,.bcx{color:#ff8a80}
+.dgw.on{background:#6b2a20}
+#tabs button{background:#232b30;color:#cfd8dc;border-color:#5a666d}
+#tabs button.on{background:#3a5f94;color:#fff}
+#side{background:#0f1315}
+#side #tabs button{background:transparent;color:#cfd8dc}
+#side #tabs button.on{background:#232b30;color:#fff}
+#side header button{background:#232b30;color:#eceff1;border-color:#3a454b}
+.sw{border-color:#8a959b}.sw.sel{outline-color:#cfe0f5}
+[style*="eceff4"]{background:#2b3439!important;color:#e6eaed}
+[data-k][style*="background"]{color:#111}
+[data-k][style*="background"]::placeholder{color:#666}
+.nbox.n h3{background:#3b5478;color:#e6eaed}.nbox.s h3{background:#3d5a35;color:#e6eaed}
+.nbox h3 input,.icao{color:#fff}
+.nbox textarea{background:#1c2226}
+textarea,input,select{color:inherit}
+select option{background:#232b30;color:#e6eaed}
+[data-k=tot_o],[data-k=tot_i]{color:#ff6b6b}
+}
 </style></head><body>
-<aside id="side"><header><h1>Daily OPS Brief v0.211</h1><span style="font-size:11px;color:#789">build 15-Dec-2026 b</span><span id="sav" style="font-size:12px;color:#567"></span>
+<aside id="side"><header><h1>Daily OPS Brief v0.211 <span class="nfou">NOT FOR OPERATIONAL USE</span></h1><span style="font-size:11px;color:#789">build 15-Dec-2026 b</span><span id="sav" style="font-size:12px;color:#567"></span>
 <span id="pal" class="noprint"><button id="brush" onclick="toggleBrush()">🎨 Colour</button>
 <span id="sw" style="display:none"></span></span><button onclick="clearAll()">Clear for new day</button><button onclick="print()">Print</button></header>
 <nav id="tabs"><button id="tabmain" class="on" onclick="tab('main')">Brief</button><button id="tabim" onclick="tab('im')">Screenshots</button><button id="tabnn" onclick="tab('nn')">Non-normal</button></nav></aside>
@@ -191,7 +265,7 @@ main{max-width:none;gap:10px;padding:10px}
 </div>
  <div class="ref col" id="bcbox" style="margin-top:12px;padding:6px 8px"><b class="gat" onclick="gaCol('bc')" style="cursor:pointer;display:block;padding:4px 6px;border-radius:8px;user-select:none;background:#eceff4"><span id="bcstar">▸</span> Brake Cooling Schedule</b><div id="bcbody" class="gbody">
  <div class="gag"><label>Weight (1000 kg)<input data-k="bc_wt" inputmode="decimal"></label><label>OAT (°C)<input data-k="bc_oat" inputmode="decimal"></label><label>Pressure alt (ft)<input data-k="bc_pa" inputmode="numeric"></label><label>Brakes-on speed (KIAS)<input data-k="bc_spd" inputmode="numeric"></label><label>Wind (kt) <small>headwind +, tailwind −</small><input data-k="bc_wd" inputmode="decimal"></label><label>Event<select data-k="bc_ev"><option value="">-</option><option value="RTO">RTO MAX MAN</option><option value="MM">Landing MAX MAN</option><option value="MA">Landing MAX AUTO</option><option value="A3">Landing AUTOBRAKE 3</option><option value="A2">Landing AUTOBRAKE 2</option><option value="A1">Landing AUTOBRAKE 1</option></select></label><label>Reverse thrust<select data-k="bc_rv"><option value="n">None</option><option value="r">Two engine detent</option></select></label><label>Residual energy <small>(optional, M ft-lb)</small><input data-k="bc_res" inputmode="decimal"></label><label>Taxi miles <small>(optional, +1.0 each)</small><input data-k="bc_tx" inputmode="decimal"></label></div>
- <table class="gar"><tr><td>Corrected brakes-on speed (KIAS)</td><td id="bc1">–</td></tr><tr><td>Reference energy (Table 1)</td><td id="bc2">–</td></tr><tr><td>Adjusted energy (Table 2)</td><td id="bc3">–</td></tr><tr><td>Total energy incl. residual / taxi</td><td id="bc4">–</td></tr><tr class="gf"><td>Cat C steel: cooling (flight, gear down / ground, min)</td><td id="bc5">–</td></tr><tr class="gf"><td>Cat N carbon: cooling (flight, gear down / ground, min)</td><td id="bc6">–</td></tr></table>
+ <table class="gar"><tr><td>Corrected brakes-on speed (KIAS)</td><td id="bc1">–</td></tr><tr><td>Reference energy (Table 1)</td><td id="bc2">–</td></tr><tr><td>Adjusted energy (Table 2)</td><td id="bc3">–</td></tr><tr><td>Total energy incl. residual / taxi</td><td id="bc4">–</td></tr><tr class="gf"><td>Cat N carbon: cooling (flight, gear down / ground, min)</td><td id="bc6">–</td></tr></table>
  <div id="bcmsg" class="gmsg"></div><small style="color:#789">Energies in millions of foot pounds per brake. Wind: brakes-on speed minus half the headwind or plus 1.5 times the tailwind; if ground speed is used, enter no wind and use sea level, 15°C. Interpolated, not extrapolated. Check against the source tables.</small>
  <div class="gtb"><button class="tba" onclick="bcT('t1')">Table 1</button><button class="tba" onclick="bcT('t2')">Table 2</button><button class="tba" onclick="bcT('t3')">Cooling</button></div><div id="bctab"></div>
  </div></div>
@@ -225,7 +299,7 @@ main{max-width:none;gap:10px;padding:10px}
  </div></div>
 </section>
 </main>
-<div id="imlb" onclick="this.style.display='none'"><img alt=""></div>
+<div id="imlb" onclick="this.style.display='none'"><img alt=""><button type="button" id="imclose" aria-label="Close" onclick="event.stopPropagation();document.getElementById('imlb').style.display='none'">&#10005; Close</button></div>
 <script>
 const KEY='qrg_v1',S=JSON.parse(localStorage.getItem(KEY)||'{}');
 const els=[...document.querySelectorAll('[data-k]')];els.forEach(e=>e.setAttribute('autocomplete','off'));
@@ -447,7 +521,7 @@ function bcRef(w,o,p,s){const a=[bcLin(BC.W,w),bcLin(BC.O,o),bcLin(BC.A,p),bcLin
 function bcAdj(ref,rv,ev){if(ev==='RTO')return {v:ref};const r=BC.R,a=BC.ADJ[rv][ev];if(ref<10)return {v:a[0]*ref/10,x:1};if(ref>90)return {v:a[7]+(ref-80)/10*(a[8]-a[7]),x:1};const i=Math.min(Math.floor(ref/10)-1,7);return {v:a[i]+(ref-r[i])/10*(a[i+1]-a[i])}}
 function bcCool(e,c){const C=BC.CL[c];for(const r of C.t)if(e<=r[0])return {t:r,k:'t'};return e<=C.cau[0]?{k:'cau',b:C.cau[1]}:{k:'fp',b:C.fp}}
 function bc(){const q=k=>document.querySelector('[data-k=bc_'+k+']').value.trim(),s=(i,t,c)=>{const e=document.getElementById('bc'+i);e.textContent=t;e.className=c||''},msg=document.getElementById('bcmsg');
- for(let i=1;i<7;i++)s(i,'–');msg.textContent='';
+ for(let i=1;i<7;i++)if(i!==5)s(i,'–');msg.textContent='';
  const n=k=>q(k)===''?null:+q(k);let w=n('wt'),o=n('oat'),p=n('pa'),sp=n('spd'),wd=n('wd')||0;if(w===null||o===null||p===null||sp===null||[w,o,p,sp,wd].some(isNaN))return;
  const notes=[];if(o<0){o=0;notes.push('OAT below table, 0°C used')}if(p<0){p=0;notes.push('Pressure alt below table, 0 ft used')}
  const cs=wd>=0?sp-wd/2:sp+1.5*-wd;s(1,Math.round(cs*10)/10);
@@ -456,12 +530,12 @@ function bc(){const q=k=>document.querySelector('[data-k=bc_'+k+']').value.trim(
  const ad=bcAdj(ref,q('rv')||'n',ev);if(ad.x)notes.push('Adjusted energy table extrapolated');s(3,ad.v.toFixed(1));
  const tot=ad.v+(n('res')||0)+(n('tx')||0);s(4,tot.toFixed(1));msg.textContent=notes.join('. ');
  const fm=r=>{if(r.k==='t'){return r.t[1]===0?['No special procedure','']:[r.t[1]+' / '+r.t[2]+'  (BTMS '+r.t[3]+')','']}return [(r.k==='cau'?'CAUTION':'FUSE PLUG MELT ZONE')+'  (BTMS '+r.b+')',r.k==='cau'?'bcw':'bcx']};
- ['c','n'].forEach((c,n)=>{const f=fm(bcCool(tot,c));s(5+n,f[0],f[1])})}
+ {const f=fm(bcCool(tot,'n'));s(6,f[0],f[1])}}
 let bcV=''; function bcT(k){bcV=bcV===k?'':k;document.querySelectorAll('#bcbox .gtb .tba').forEach((b,i)=>b.classList.toggle('on',['t1','t2','t3'][i]===bcV));const d=document.getElementById('bctab');if(!bcV){d.innerHTML='';return}
  let h='<div class="gtc"><table class="gtt">';
  if(bcV==='t1'){h+='<tr><th>Wt</th><th>OAT</th>'+BC.S.map(s=>BC.A.map(a=>'<th>'+s+'/'+a+'</th>').join('')).join('')+'</tr>';[...BC.W].reverse().forEach(w=>BC.O.forEach((o,i)=>{h+='<tr>'+(i?'':'<td rowspan="7">'+w+'</td>')+'<td>'+o+'</td>'+BC.D[w][o].map(v=>'<td>'+v.toFixed(1)+'</td>').join('')+'</tr>'}));h+='</table></div><small>Column headings: brakes-on speed (KIAS) / pressure altitude (1000 ft).</small>'}
  else if(bcV==='t2'){const nm={MM:'MAX MAN',MA:'MAX AUTO',A3:'AUTOBRAKE 3',A2:'AUTOBRAKE 2',A1:'AUTOBRAKE 1'};[['n','No reverse thrust'],['r','Two engine detent reverse']].forEach(([g,l])=>{h+='<tr><th colspan="10">'+l+'</th></tr><tr><th>Reference</th>'+BC.R.map(r=>'<th>'+r+'</th>').join('')+'</tr>';Object.keys(nm).forEach(k=>{h+='<tr><td>'+nm[k]+'</td>'+BC.ADJ[g][k].map(v=>'<td>'+v.toFixed(1)+'</td>').join('')+'</tr>'})});h+='</table></div><small>RTO MAX MAN: adjusted energy equals reference energy.</small>'}
- else{[['c','Category C steel'],['n','Category N carbon']].forEach(([c,l])=>{const C=BC.CL[c];h+='<tr><th colspan="3">'+l+'</th></tr><tr><th>Event adj. energy</th><th>BTMS</th><th>Flt / Gnd min</th></tr>';C.t.forEach(r=>{h+='<tr><td>'+(r[1]===0?'≤ '+r[0]:'≤ '+r[0])+'</td><td>'+r[3]+'</td><td>'+(r[1]===0?'No special procedure':r[1]+' / '+r[2])+'</td></tr>'});h+='<tr><td>&gt; '+C.t[6][0]+' to '+C.cau[0]+'</td><td>'+C.cau[1]+'</td><td>CAUTION</td></tr><tr><td>&gt; '+C.cau[0]+'</td><td>'+C.fp+'</td><td>FUSE PLUG MELT ZONE</td></tr>'});h+='</table></div><small>Add 1.0 million ft-lb per brake for each taxi mile. Check against the source tables.</small>'}
+ else{[['n','Category N carbon']].forEach(([c,l])=>{const C=BC.CL[c];h+='<tr><th colspan="3">'+l+'</th></tr><tr><th>Event adj. energy</th><th>BTMS</th><th>Flt / Gnd min</th></tr>';C.t.forEach(r=>{h+='<tr><td>'+(r[1]===0?'≤ '+r[0]:'≤ '+r[0])+'</td><td>'+r[3]+'</td><td>'+(r[1]===0?'No special procedure':r[1]+' / '+r[2])+'</td></tr>'});h+='<tr><td>&gt; '+C.t[6][0]+' to '+C.cau[0]+'</td><td>'+C.cau[1]+'</td><td>CAUTION</td></tr><tr><td>&gt; '+C.cau[0]+'</td><td>'+C.fp+'</td><td>FUSE PLUG MELT ZONE</td></tr>'});h+='</table></div><small>Add 1.0 million ft-lb per brake for each taxi mile. Check against the source tables.</small>'}
  d.innerHTML=h}
 document.querySelectorAll('#lmcbox select').forEach(s=>{if(s.selectedIndex<0){s.selectedIndex=s.options.length-1;S[s.dataset.k]=s.value;localStorage.setItem(KEY,JSON.stringify(S))}});if(typeof lmc==='function')lmc();
 document.querySelectorAll('#bcbox [data-k]').forEach(e=>e.addEventListener('input',bc));gaCol('bc',true);bc();
